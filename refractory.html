@@ -919,7 +919,7 @@ html[data-c] .sec.dk .lbl.a{color:#fff}
 .abs .ld{max-width:52ch;margin:0;color:var(--ink2,#3A3D3F);text-wrap:balance}
 .abs .btn{margin-top:clamp(6px,1vw,14px)}
 #products{scroll-margin-top:0}
-@media (max-width:600px){.abs{min-height:0}}
+@media (max-width:900px){.abs{min-height:0}}
 .ip{position:relative;overflow:hidden;min-height:max(100svh,680px);padding:var(--sec) var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(48px,6vw,96px);color:#fff;background:#121416}
 .ip .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;filter:saturate(.6) brightness(.88)}
 .ip::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,20,22,.72) 0%,rgba(18,20,22,.35) 45%,rgba(18,20,22,0) 75%),linear-gradient(0deg,rgba(18,20,22,.55) 0%,rgba(18,20,22,0) 45%)}
@@ -1120,6 +1120,29 @@ html #density.ind .tx{display:grid;grid-template-columns:1fr 1fr auto;column-gap
 html #density.ind .tx p{max-width:50ch;font-size:clamp(17px,1.25vw,19px);line-height:1.5;color:rgba(255,255,255,.82)}
 html #density.ind .lnk{color:#fff;white-space:nowrap;justify-self:start;align-self:end}
 @media (max-width:900px){html #density.ind{flex-direction:column;align-items:stretch;justify-content:flex-end}html #density.ind>.lbl{position:relative;top:auto;left:auto;margin:calc(var(--sec) * .85) var(--pad) auto}html #density.ind .in{padding-top:48px}html #density.ind .tx{grid-template-columns:1fr;row-gap:16px}}
+
+/* 30.11: факты первого экрана — плашки с уголками, как плашки направлений на главной */
+.plf .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:0;margin-top:clamp(28px,4vh,44px)}
+.plf .facts div,.plf .facts div+div{--k:18px;position:relative;display:grid;align-content:start;row-gap:5px;min-width:0;padding:clamp(16px,1.4vw,22px) clamp(16px,1.5vw,24px) clamp(18px,1.5vw,24px);border:1px solid rgba(255,255,255,.24);transition:background-color .3s}
+.plf .facts div+div{margin-left:-1px}
+.plf .facts div::before{content:"";position:absolute;inset:-1px;pointer-events:none;
+  background-image:linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff);
+  background-size:var(--k) 1px,1px var(--k),var(--k) 1px,1px var(--k),var(--k) 1px,1px var(--k),var(--k) 1px,1px var(--k);
+  background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;background-repeat:no-repeat}
+.plf .facts div::after{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.6,0,.2,1);pointer-events:none}
+.plf .facts div:hover{background-color:rgba(255,255,255,.07)}
+.plf .facts div:hover::after{transform:scaleX(1)}
+.plf .facts b{display:block;margin:0;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.35;color:rgba(255,255,255,.7)}
+.plf .facts span{display:block;font-size:var(--fs-b);font-weight:500;line-height:1.35;letter-spacing:-.01em;color:#fff}
+.plf .facts div:hover b{color:#fff}
+@media (max-width:1000px){.plf .facts{grid-template-columns:1fr}.plf .facts div+div{margin-left:0;margin-top:-1px;border-left:1px solid rgba(255,255,255,.24);border-top:1px solid rgba(255,255,255,.24)}}
+@media (max-width:680px){.plf .facts div,.plf .facts div+div{--k:14px;padding:12px 12px 14px;row-gap:3px}.plf .facts b,.plf .facts span{font-size:var(--fs-s)}}
+
+/* 30.11 адаптив: планшет — «Сроки» и «Качество» в две колонки, квадратные фото целиком; этапы цикла компактнее */
+@media (min-width:601px) and (max-width:900px){.t2,.t3{grid-template-columns:1fr 1fr;align-items:center}.t3 .tph{order:0}.t2 .tph,.t3 .tph{aspect-ratio:1/1;min-height:0}.t2 .tph img,.t3 .tph img{scale:1}}
+@media (max-width:900px){.cyc{min-height:180px;gap:28px}}
+@media (max-width:600px){.t2 .tph,.t3 .tph{aspect-ratio:1/1;min-height:0}.t2 .tph img,.t3 .tph img{scale:1}}
+@media (max-width:560px){.cyc{min-height:0;gap:36px}}
 </style>
 </head>
 <body>
@@ -1153,7 +1176,7 @@ html #density.ind .lnk{color:#fff;white-space:nowrap;justify-self:start;align-se
 <!-- 01. ПЕРВЫЙ ЭКРАН: слайдер четырёх направлений, телефон и кнопка звонка в шапке -->
 
 <!-- 01. ПЕРВЫЙ ЭКРАН СТРАНИЦЫ -->
-<section class="ph dk" id="top">
+<section class="ph dk plf" id="top">
   <img class="poster" src="img/hero-dirs/refractory-page-hero.jpg" alt="Огнеупорный кросфидер для разливочного стола">
   <div class="in">
     <div class="row">
