@@ -932,25 +932,11 @@ html[data-c] .sec.dk .lbl.a{color:#fff}
 .ip .it{padding:clamp(22px,2.4vw,40px)}
 .ip .it+.it{border-left:1px solid rgba(255,255,255,.14)}
 .ip .it .hd{display:flex;align-items:center;gap:16px}
-.ip .it svg{flex:none;width:clamp(36px,2.8vw,46px);height:auto;color:var(--acc,#B9CF3D)}
+.ip .it svg{flex:none;width:clamp(26px,2vw,34px);height:auto;color:#fff}
 .ip .it h3{font-size:var(--fs-3);font-weight:500;line-height:1.12;letter-spacing:-.02em}
 .ip .it p{margin-top:clamp(18px,1.6vw,26px);font-size:var(--fs-b);line-height:1.45;color:rgba(255,255,255,.72);max-width:32ch}
 @media (max-width:900px){.ip .gl{grid-template-columns:1fr}.ip .it+.it{border-left:0;border-top:1px solid rgba(255,255,255,.14)}.ip .bg{object-position:62% 50%}.ip::before{background:linear-gradient(180deg,rgba(18,20,22,.7) 0%,rgba(18,20,22,.45) 60%,rgba(18,20,22,.6) 100%)}}
 @media (max-width:800px){.dens{grid-template-columns:1fr;row-gap:16px}}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
-.steps div{padding:20px 20px 0 0}
-.steps div+div{padding-left:20px;border-left:1px solid var(--line)}
-.steps b{display:block;font-weight:500;font-size:var(--fs-s);letter-spacing:.06em;color:var(--ink3);margin-bottom:clamp(28px,3vw,48px)}
-.steps span{font-size:var(--fs-3);font-weight:500;letter-spacing:-.02em;line-height:1.15}
-.qa{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px);margin-top:clamp(44px,4.4vw,72px);align-items:stretch}
-.qp{grid-column:1/8;aspect-ratio:1100/720;background:#141618;overflow:hidden}
-.qp img{width:100%;height:100%;object-fit:cover}
-.qt{grid-column:9/13;display:flex;flex-direction:column;gap:clamp(36px,3.6vw,56px)}
-.qt div{border-top:1px solid var(--ink);padding-top:20px}
-.qt h3{font-size:var(--fs-3);font-weight:500;line-height:1.15;letter-spacing:-.02em}
-.qt p{margin-top:12px;font-size:var(--fs-b);line-height:1.5;color:var(--ink2);max-width:36ch}
-@media (max-width:1000px){.qp,.qt{grid-column:1/-1}.qt{margin-top:28px;justify-content:flex-start}}
-@media (max-width:800px){.steps{grid-template-columns:1fr 1fr}.steps div:nth-child(3){padding-left:0;border-left:0}.steps div:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}}
 
 .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 calc(var(--pad) * -1)}
 .cells div{padding:clamp(22px,2.2vw,34px) clamp(16px,1.8vw,28px) clamp(26px,2.6vw,40px);border-right:1px solid var(--line)}
@@ -979,19 +965,161 @@ html[data-c] .sec.dk .lbl.a{color:#fff}
 .cb i{position:relative;flex:1;background:var(--line);overflow:hidden}
 .cb i::after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .cb i.on::after{transform:scaleX(1);transform-origin:0 50%}
-.cn{display:flex;flex-direction:column;padding:6px 0}
+.cinf{display:flex;flex-direction:column;padding:6px 0}
 .cnum{font-size:var(--fs-s);font-weight:500;letter-spacing:.06em;color:var(--ink3);font-variant-numeric:tabular-nums}
-.cn h3{margin-top:12px;font-size:clamp(24px,2vw,34px);font-weight:500;line-height:1.08;letter-spacing:-.03em}
-.cn p{margin-top:10px;font-size:var(--fs-b);line-height:1.45;color:var(--ink2);max-width:32ch}
-.cn dl{margin-top:auto;padding-top:20px}
-.cn dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:var(--fs-s)}
-.cn dl div:last-child{border-bottom:1px solid var(--line)}
-.cn dt{color:var(--ink3);letter-spacing:.04em}
-.cn dd{font-weight:500;font-variant-numeric:tabular-nums}
+.cinf h3{margin-top:12px;font-size:clamp(24px,2vw,34px);font-weight:500;line-height:1.08;letter-spacing:-.03em}
+.cinf p{margin-top:10px;font-size:var(--fs-b);line-height:1.45;color:var(--ink2);max-width:32ch}
+.cinf dl{margin-top:auto;padding-top:20px}
+.cinf dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:var(--fs-s)}
+.cinf dl div:last-child{border-bottom:1px solid var(--line)}
+.cinf dt{color:var(--ink3);letter-spacing:.04em}
+.cinf dd{font-weight:500;font-variant-numeric:tabular-nums}
 @media (max-width:1100px){.cat{grid-template-columns:1fr}}
-@media (max-width:560px){.ci{grid-template-columns:1fr}.cn{margin-top:16px}}
+@media (max-width:560px){.ci{grid-template-columns:1fr}.cinf{margin-top:16px}}
 
 
+.ph .side .btn{margin-top:20px}
+/* ===== «Полный цикл» (30.11): как «Ремарт в цифрах» на главной — по прокрутке поднимается 3D-модель изделий, плашки переворачиваются, как табло ===== */
+.fbr{position:relative;z-index:2;background:#121416;color:#fff}
+.fbh{padding:var(--sec) var(--pad) 0}
+.fbh .ld{color:rgba(255,255,255,.72)}
+.fbs{position:relative;height:260vh;--ph:max(17vh,150px);--g:3vh;--top:calc(50vh - var(--ph) - var(--g) / 2)}
+.fbs .st{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1400px}
+.fbs .obj{position:absolute;z-index:1;left:50%;top:50%;width:min(44vw,86vh);height:auto;translate:-50% calc(-50% + (1 - var(--t,1)) * 70vh);scale:calc(.86 + var(--t,1) * .14);opacity:clamp(0, calc(var(--t,1) * 2), 1);pointer-events:none}
+.fbs .pl{position:absolute;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:12px;width:24vw;height:var(--ph);padding:clamp(18px,1.6vw,26px);
+  background:rgba(38,41,43,.62);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  transform-origin:50% 0;transform:rotateX(calc((1 - var(--t,1)) * -95deg));opacity:clamp(0, calc(var(--t,1) * 3), 1)}
+.fbs .pl .k{font-size:var(--fs-s);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.fbs .pl b{font-size:clamp(24px,2.2vw,36px);font-weight:500;line-height:1.05;letter-spacing:-.03em}
+.fbs .pl.tx b{font-size:var(--fs-3);line-height:1.15;letter-spacing:-.02em}
+.fbs .pl .t{font-size:var(--fs-b);line-height:1.4;color:rgba(255,255,255,.7);max-width:32ch}
+.fbs .L1{left:var(--pad);top:var(--top)}.fbs .L2{left:var(--pad);top:calc(var(--top) + var(--ph) + var(--g))}.fbs .L3{left:var(--pad);top:calc(var(--top) + (var(--ph) + var(--g)) * 2)}
+.fbs .R1{right:var(--pad);top:var(--top)}.fbs .R2{right:var(--pad);top:calc(var(--top) + var(--ph) + var(--g))}.fbs .R3{right:var(--pad);top:calc(var(--top) + (var(--ph) + var(--g)) * 2)}
+.fbn{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g,clamp(16px,1.8vw,28px));padding:0 var(--pad) var(--sec)}
+.fbn>div{display:flex;gap:16px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+.fbn>div:first-child{grid-column:4/8}.fbn>div:last-child{grid-column:9/13}
+.fbn svg{flex:none;width:24px;height:24px;stroke-width:1.4;color:var(--acc)}
+.fbn h3{font-size:var(--fs-b);font-weight:500;line-height:1.3}
+.fbn p{margin-top:6px;font-size:var(--fs-b);line-height:1.45;color:rgba(255,255,255,.6);max-width:40ch}
+@media (max-width:1000px){.fbn>div:first-child,.fbn>div:last-child{grid-column:1/-1}.fbn>div+div{margin-top:24px}}
+@media (max-width:760px){
+  .fbs{--ph:max(15vh,124px);--g:8px;--top:12vh}
+  .fbs .obj{width:86vw;top:auto;bottom:-4vh;translate:-50% calc((1 - var(--t,1)) * 60vh)}
+  .fbs .pl{width:calc(50% - 16px);gap:6px;padding:12px}
+  .fbs .pl b{font-size:17px;line-height:1.15}.fbs .pl.tx b{font-size:15px}.fbs .pl .t{font-size:12px;line-height:1.35}
+  .fbs .pl .k{font-size:11px}
+  .fbs .L1,.fbs .L2,.fbs .L3{left:12px}.fbs .R1,.fbs .R2,.fbs .R3{right:12px}
+}
+/* ===== «Полный цикл» (30.11, фото): слева фото и примечания, справа заголовок и 4 этапа ===== */
+.cy{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g,clamp(16px,1.8vw,28px));align-items:start}
+.cyl{grid-column:1/8}
+.cyp{aspect-ratio:1672/941;overflow:hidden;background:#141618}
+.cyp img{width:100%;height:100%;object-fit:cover}
+.cyn{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--g,clamp(16px,1.8vw,28px));margin-top:clamp(24px,2.4vw,36px)}
+.cyn>div{display:flex;gap:14px;padding-top:18px;border-top:1px solid var(--line)}
+.cyn svg{flex:none;width:22px;height:22px;stroke-width:1.4;color:var(--ink)}
+.cyn h3{font-size:var(--fs-b);font-weight:500;line-height:1.3}
+.cyn p{margin-top:6px;font-size:15px;line-height:1.45;color:var(--ink2);max-width:36ch}
+.cyt{grid-column:9/13}
+.cyt .lbl{display:block;margin-bottom:22px}
+.cyt .ld{margin-top:22px}
+.cys{list-style:none;margin-top:clamp(32px,3.4vw,52px);border-top:1px solid var(--ink)}
+.cys li{display:grid;grid-template-columns:clamp(48px,4vw,64px) 1fr;align-items:baseline;padding:clamp(16px,1.5vw,22px) 0;border-bottom:1px solid var(--line)}
+.cys b{font-size:var(--fs-s);font-weight:500;letter-spacing:.06em;color:var(--ink3);font-variant-numeric:tabular-nums}
+.cys span{font-size:var(--fs-3);font-weight:500;line-height:1.15;letter-spacing:-.02em}
+@media (max-width:1000px){.cyl,.cyt{grid-column:1/-1}.cyt{order:-1;margin-bottom:36px}}
+@media (max-width:600px){.cyn{grid-template-columns:1fr}.cyn>div+div{margin-top:20px}}
+/* ===== «Отрасль» (30.11): как у Анилита, но одна отрасль — фото и полный текст, под ними карточки плотности ===== */
+.ind{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g,clamp(16px,1.8vw,28px));align-items:start;margin-bottom:clamp(40px,4vw,64px)}
+.indp{grid-column:1/7;aspect-ratio:2000/1129;overflow:hidden;background:#141618}
+.indp img{width:100%;height:100%;object-fit:cover;filter:saturate(.7)}
+.indt{grid-column:8/13;display:flex;flex-direction:column;gap:18px}
+.indt p{font-size:var(--fs-b);line-height:1.55;color:rgba(255,255,255,.72);max-width:48ch}
+.indt p.lead{font-size:var(--fs-l);line-height:1.45;color:#fff}
+@media (max-width:1000px){.indp,.indt{grid-column:1/-1}.indt{margin-top:28px}}
+/* ===== «Условия работы» (30.11): бенто как у TGK — высокая карточка слева, две справа; фото добавятся позже ===== */
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(clamp(280px,23vw,380px),auto));gap:8px}
+.tc{position:relative;overflow:hidden;display:grid;background:#1B1E20;border:1px solid rgba(255,255,255,.08)}
+.tct{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;padding:clamp(24px,2.4vw,40px)}
+.tct svg{width:30px;height:30px;stroke-width:1.3;color:#fff;margin-bottom:clamp(8px,1.4vw,24px)}
+.tct h3{font-size:clamp(24px,2.2vw,36px);font-weight:500;line-height:1.08;letter-spacing:-.03em;max-width:16ch}
+.tct p{font-size:var(--fs-b);line-height:1.5;color:rgba(255,255,255,.7);max-width:34ch}
+.tph{position:relative;min-height:220px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 12px,transparent 12px 24px)}
+.tph::after{content:attr(data-ph);position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:var(--fs-s);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.35);white-space:nowrap}
+.tph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t1{grid-row:1/3;grid-template-rows:1fr}
+.t1 .tph{grid-area:1/1;position:absolute;inset:0;background:#121416}
+.t1 .tph img{object-position:50% 100%}
+.t1 .tct{grid-area:1/1;align-self:start}
+.t2,.t3{grid-template-columns:1fr 1fr;align-items:stretch}
+.t2{background:#111114}
+.t2 .tph{background:#111114}
+.t2 .tph img{object-fit:cover;scale:1.18}
+.t3{background:#E7E7E7;border-color:transparent;color:var(--ink)}
+.t3 .tph{background:#E7E7E7}
+.t3 .tph img{object-fit:cover;scale:1.12}
+.t3 .tct svg{color:var(--ink)}
+.t3 .tct p{color:var(--ink2)}
+.t3 .tph{background:repeating-linear-gradient(135deg,rgba(17,17,17,.05) 0 12px,transparent 12px 24px)}
+.t3 .tph::after{color:rgba(17,17,17,.35)}
+@media (max-width:900px){.tg{grid-template-columns:1fr;grid-template-rows:none}.t1{grid-row:auto;min-height:520px}.t2,.t3{grid-template-columns:1fr}.t3 .tph{order:2}}
+/* ===== «Полный цикл» (30.11, как у Freight): фото на весь экран, крупное предложение, внизу цепочка этапов ===== */
+.hw{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(56px,7vw,112px);padding:var(--sec) var(--pad);color:#fff;background:#121416;overflow:hidden}
+.hwbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 30%;transform:scale(1.08);transform-origin:100% 30%;filter:saturate(.7) brightness(.85)}
+.hw::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,20,22,.78) 0%,rgba(18,20,22,.45) 48%,rgba(18,20,22,.1) 80%),linear-gradient(0deg,rgba(18,20,22,.82) 0%,rgba(18,20,22,0) 38%)}
+.hw>*:not(.hwbg){position:relative;z-index:2}
+.hwt{max-width:min(860px,62vw)}
+.hwl{display:block;font-size:var(--fs-s);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.86)}
+.hws{margin-top:clamp(22px,2.4vw,36px);font-size:clamp(28px,2.6vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.03em;text-wrap:pretty}
+.hwq{margin-top:clamp(18px,1.8vw,28px);font-size:var(--fs-b);line-height:1.5;color:rgba(255,255,255,.66);max-width:46ch}
+.hwsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:end;column-gap:clamp(16px,2vw,36px)}
+.hwsteps li:not(.ar){display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.22)}
+.hwsteps b{font-size:var(--fs-s);font-weight:500;letter-spacing:.06em;color:var(--acc);font-variant-numeric:tabular-nums}
+.hwsteps span{font-size:clamp(18px,1.5vw,24px);font-weight:500;line-height:1.2;letter-spacing:-.02em}
+.hwsteps .ar{align-self:end;padding-bottom:2px;font-size:clamp(22px,2vw,32px);line-height:1;color:rgba(255,255,255,.55)}
+@media (max-width:900px){.hwt{max-width:none}.hwsteps{grid-template-columns:1fr 1fr;row-gap:28px}.hwsteps .ar{display:none}.hw::before{background:linear-gradient(180deg,rgba(18,20,22,.8) 0%,rgba(18,20,22,.55) 50%,rgba(18,20,22,.85) 100%)}}
+#terms::before{content:none}
+/* ===== «Полный цикл» (30.11, как у Baysar): заголовок по центру, ряд из пяти карточек, вместо номеров квадраты с главной ===== */
+.cybh{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;margin-bottom:clamp(48px,5vw,88px)}
+.cybh .h2{max-width:30ch;text-wrap:balance}
+.cybh .ld{max-width:62ch;margin:0;color:rgba(255,255,255,.7);text-wrap:balance}
+.cybg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,24px)}
+.cyc{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:clamp(240px,20vw,340px);padding:clamp(20px,1.8vw,30px);background:#17191B}
+.cyc .stq{display:flex;gap:4px}
+.cyc .stq i{display:block;width:8px;height:8px;background:rgba(255,255,255,.16)}
+.cyc .stq i.on{background:var(--acc)}
+.cyc h3{font-size:clamp(20px,1.6vw,26px);font-weight:500;line-height:1.15;letter-spacing:-.02em}
+.cyc p{margin-top:10px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.55);max-width:26ch}
+@media (max-width:1100px){.cybg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cybg{grid-template-columns:1fr}}
+/* ===== «Отрасль» (30.11, вариант 10 Awwwards): всё по центру, неподвижное лаймовое свечение и тёмная инженерная сетка ===== */
+.glow{overflow:hidden}
+.glow::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(720px circle at 50% 46%,rgba(185,207,61,.16),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 64px);
+  -webkit-mask:radial-gradient(900px circle at 50% 46%,#000 0%,transparent 78%);mask:radial-gradient(900px circle at 50% 46%,#000 0%,transparent 78%)}
+.glc{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.glc .lbl{display:block}
+.glc .h2{margin-top:22px;font-size:clamp(44px,6.4vw,118px);line-height:.9;letter-spacing:-.055em}
+.glc .ld{margin-top:28px;max-width:62ch;color:rgba(255,255,255,.72)}
+.glf{display:grid;grid-template-columns:repeat(2,minmax(0,440px));gap:clamp(28px,4vw,72px);margin-top:clamp(40px,4vw,64px)}
+.glf>div{padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+.glf span{display:block;font-size:var(--fs-s);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.glf p{margin-top:12px;font-size:clamp(19px,1.5vw,24px);font-weight:500;line-height:1.25;letter-spacing:-.02em}
+@media (max-width:800px){.glf{grid-template-columns:1fr}}
+
+/* 30.11: «Отрасль» оформлена как «О компании» на главной (фото на всю ширину, текст поверх) */
+html #density.ind{position:relative;display:flex;align-items:flex-end;min-height:clamp(620px,56vw,900px);padding:0;margin:0;overflow:hidden;background:#121416;color:#fff}
+html #density.ind::before{content:none}
+html #density.ind .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+html #density.ind::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(18,20,22,.92) 0%,rgba(18,20,22,.6) 32%,rgba(18,20,22,0) 62%),linear-gradient(90deg,rgba(18,20,22,.55) 0%,rgba(18,20,22,0) 55%)}
+html #density.ind>.lbl{position:absolute;z-index:1;top:calc(var(--sec) * .85);left:var(--pad);margin:0;color:#fff}
+html #density.ind .in{position:relative;z-index:1;width:100%;padding:var(--sec) var(--pad) calc(var(--sec) * .85);display:grid;row-gap:36px}
+html #density.ind .h2{max-width:min(100%,60vw);color:#fff}
+html #density.ind .acc{display:block;color:rgba(255,255,255,.55);background:none;padding:0;margin:0}
+html #density.ind .tx{display:grid;grid-template-columns:1fr 1fr auto;column-gap:clamp(16px,1.8vw,28px);align-items:end}
+html #density.ind .tx p{max-width:50ch;font-size:clamp(17px,1.25vw,19px);line-height:1.5;color:rgba(255,255,255,.82)}
+html #density.ind .lnk{color:#fff;white-space:nowrap;justify-self:start;align-self:end}
+@media (max-width:900px){html #density.ind{flex-direction:column;align-items:stretch;justify-content:flex-end}html #density.ind>.lbl{position:relative;top:auto;left:auto;margin:calc(var(--sec) * .85) var(--pad) auto}html #density.ind .in{padding-top:48px}html #density.ind .tx{grid-template-columns:1fr;row-gap:16px}}
 </style>
 </head>
 <body>
@@ -1068,46 +1196,42 @@ html[data-c] .sec.dk .lbl.a{color:#fff}
     <div><span class="lbl a">Каталог</span><h2 class="h2 rv">Изделия для&nbsp;литья алюминия</h2><p class="ld">Изготавливаем огнеупорную керамику<br>любой&nbsp;сложности для&nbsp;цветной металлургии.</p></div>
   </div>
   <div class="cat">
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/krosfider-razlivochnyy-zhelob.jpg" alt="Кросфидер, фото 1" loading="lazy"><img src="img/anilit/krosfider.jpg" alt="Кросфидер, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cn"><span class="cnum">01 / 08</span><h3>Кросфидер</h3><p>Разливочный желоб: распределяет расплав для&nbsp;подачи в&nbsp;кристаллизатор</p><dl><div><dt>Плотность, кг/м³</dt><dd>1300–1500</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/zhelob-raspredelitelnyy.jpg" alt="Желоба, фото 1" loading="lazy"><img src="img/anilit/zhelob-povorotnyy-.jpg" alt="Желоба, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cn"><span class="cnum">02 / 08</span><h3>Желоба</h3><p>Приёмные, поворотные, распределительные и&nbsp;со&nbsp;скосом</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/slivnye-vtulki2.jpg" alt="Сливные втулки, фото 1" loading="lazy"><img src="img/anilit/slivnye-vtulki.jpg" alt="Сливные втулки, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cn"><span class="cnum">03 / 08</span><h3>Сливные втулки</h3><p>По&nbsp;ним расплав проходит через кросфидер к&nbsp;кристаллизатору</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/teplovye-koltsa.jpg" alt="Тепловые кольца, фото 1" loading="lazy"><img src="img/anilit/1738123135231.jpg" alt="Тепловые кольца, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cn"><span class="cnum">04 / 08</span><h3>Тепловые кольца</h3><p>Устанавливаются между разливочным столом и&nbsp;кристаллизатором</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/zheloba-lotki-povorotnye.jpg" alt="Желоба (лотки), фото 1" loading="lazy"><img src="img/anilit/zheloba-lotki-pryamye.jpg" alt="Желоба (лотки), фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cn"><span class="cnum">05 / 08</span><h3>Желоба (лотки)</h3><p>Поворотные, тройники, прямые, косые и&nbsp;распределительные</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/kamera-degazatsii.jpg" alt="Камеры дегазации, фото 1" loading="lazy"><img src="img/anilit/kamery-degazatsii-.jpg" alt="Камеры дегазации, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cn"><span class="cnum">06 / 08</span><h3>Камеры дегазации</h3><p>Для&nbsp;дегазации расплава алюминия</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/filtr-boksy-filtratsionnye-korobki.jpg" alt="Фильтр-боксы, фото 1" loading="lazy"><img src="img/anilit/imag0312.jpg" alt="Фильтр-боксы, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cn"><span class="cnum">07 / 08</span><h3>Фильтр-боксы</h3><p>Для&nbsp;установки пенокерамического фильтра расплава</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/sterzhni-koltsa-zaslonki-kamni-lyotochnye.jpg" alt="Стержни, кольца" loading="lazy"></div></div><div class="cb"></div></div><div class="cn"><span class="cnum">08 / 08</span><h3>Стержни, кольца</h3><p>Заслонки, камни лёточные и&nbsp;другие литейные элементы</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>1</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/krosfider-razlivochnyy-zhelob.jpg" alt="Кросфидер, фото 1" loading="lazy"><img src="img/anilit/krosfider.jpg" alt="Кросфидер, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">01 / 08</span><h3>Кросфидер</h3><p>Разливочный желоб: распределяет расплав для&nbsp;подачи в&nbsp;кристаллизатор</p><dl><div><dt>Плотность, кг/м³</dt><dd>1300–1500</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/zhelob-raspredelitelnyy.jpg" alt="Желоба, фото 1" loading="lazy"><img src="img/anilit/zhelob-povorotnyy-.jpg" alt="Желоба, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">02 / 08</span><h3>Желоба</h3><p>Приёмные, поворотные, распределительные и&nbsp;со&nbsp;скосом</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/slivnye-vtulki2.jpg" alt="Сливные втулки, фото 1" loading="lazy"><img src="img/anilit/slivnye-vtulki.jpg" alt="Сливные втулки, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">03 / 08</span><h3>Сливные втулки</h3><p>По&nbsp;ним расплав проходит через кросфидер к&nbsp;кристаллизатору</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/teplovye-koltsa.jpg" alt="Тепловые кольца, фото 1" loading="lazy"><img src="img/anilit/1738123135231.jpg" alt="Тепловые кольца, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">04 / 08</span><h3>Тепловые кольца</h3><p>Устанавливаются между разливочным столом и&nbsp;кристаллизатором</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/zheloba-lotki-povorotnye.jpg" alt="Желоба (лотки), фото 1" loading="lazy"><img src="img/anilit/zheloba-lotki-pryamye.jpg" alt="Желоба (лотки), фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">05 / 08</span><h3>Желоба (лотки)</h3><p>Поворотные, тройники, прямые, косые и&nbsp;распределительные</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/kamera-degazatsii.jpg" alt="Камеры дегазации, фото 1" loading="lazy"><img src="img/anilit/kamery-degazatsii-.jpg" alt="Камеры дегазации, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">06 / 08</span><h3>Камеры дегазации</h3><p>Для&nbsp;дегазации расплава алюминия</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/filtr-boksy-filtratsionnye-korobki.jpg" alt="Фильтр-боксы, фото 1" loading="lazy"><img src="img/anilit/imag0312.jpg" alt="Фильтр-боксы, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">07 / 08</span><h3>Фильтр-боксы</h3><p>Для&nbsp;установки пенокерамического фильтра расплава</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/sterzhni-koltsa-zaslonki-kamni-lyotochnye.jpg" alt="Стержни, кольца" loading="lazy"></div></div><div class="cb"></div></div><div class="cinf"><span class="cnum">08 / 08</span><h3>Стержни, кольца</h3><p>Заслонки, камни лёточные и&nbsp;другие литейные элементы</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>1</dd></div></dl></div></article>
   </div>
 </section>
 
 <!-- 04. ПЛОТНОСТЬ МАТЕРИАЛОВ -->
-<section class="sec dk" id="density">
-  <div class="shead">
-    <div><span class="lbl a">Для цветной металлургии</span><h2 class="h2 rv">Подбор материала под&nbsp;задачу процесса</h2><p class="ld">Материал подбирается под&nbsp;задачи технологического процесса: для&nbsp;одних нужна износостойкость, для&nbsp;других&nbsp;— теплопроводность. Общий показатель для&nbsp;всех материалов&nbsp;— долговечность.</p></div>
+<section class="sec dk ind" id="density">
+  <img class="bg" src="img/hero-dirs/03-refractory-clean.jpg" alt="Огнеупорный желоб с расплавом алюминия" loading="lazy">
+  <span class="lbl a">Отрасль, которую мы&nbsp;обслуживаем</span>
+  <div class="in">
+    <h2 class="h2 rv">Цветная металлургия</h2>
+    <div class="tx">
+      <p>При&nbsp;выборе комплектующих для&nbsp;линий транспортировки металла необходим подбор материалов в&nbsp;соответствии с&nbsp;задачами технологического процесса.</p>
+      <p>Для&nbsp;одних задач нужна износостойкость, для&nbsp;других&nbsp;— теплопроводность. Основа смесей&nbsp;— высокоглинозёмистый цемент с&nbsp;кальциевыми и&nbsp;кремниевыми наполнителями.</p>
+      <a class="lnk" href="#contact">Обсудить задачу <span>→</span></a>
+    </div>
   </div>
-  <div class="dens">
-    <div class="d"><div class="v">1300–1500<small>кг/м³</small></div><h3>Низкая плотность</h3><p>Для&nbsp;кросфидеров: сохраняет рабочую температуру расплава.</p></div>
-    <div class="d"><div class="v">1800–2000<small>кг/м³</small></div><h3>Средняя плотность</h3><p>Для&nbsp;сливных втулок, желобов (лотков) и&nbsp;фильтр-боксов.</p></div>
-  </div>
-  <p class="mix">Основа применяемых смесей&nbsp;— высокоглинозёмистый цемент с&nbsp;кальциевыми и&nbsp;кремниевыми наполнителями.</p>
 </section>
 
 <!-- 05. ПРОИЗВОДСТВО -->
-<section class="sec" id="cycle">
-  <div class="shead">
-    <div><span class="lbl a">Производство</span><h2 class="h2 rv">Полный цикл: от&nbsp;проекта до&nbsp;обжига</h2><p class="ld">Подбираем материалы под&nbsp;требования заказчика. Собственное производство многоразовых форм снижает себестоимость изделий.</p></div>
+<section class="sec dk cyb" id="cycle">
+  <div class="cybh">
+    <h2 class="h2 rv">Полный цикл производства: от&nbsp;проекта до&nbsp;обжига</h2>
+    <p class="ld">Подбираем материалы под&nbsp;требования заказчика и&nbsp;контролируем качество на&nbsp;всех этапах изготовления, вплоть до&nbsp;мониторинга работы изделий у&nbsp;заказчика. Собственное производство многоразовых форм снижает себестоимость изделий.</p>
   </div>
-  <div class="steps">
-    <div><b>01</b><span>Проектирование</span></div>
-    <div><b>02</b><span>Модели и&nbsp;формы</span></div>
-    <div><b>03</b><span>Отливка</span></div>
-    <div><b>04</b><span>Обжиг</span></div>
-  </div>
-  <div class="qa">
-    <div class="qp"><img src="img/anilit/imag0312.jpg" alt="Фильтр-бокс на&nbsp;производстве" loading="lazy"></div>
-    <div class="qt">
-      <div><h3>Контроль качества</h3><p>Продукция проходит контроль на&nbsp;всех этапах изготовления, включая мониторинг работы изделий у&nbsp;заказчика.</p></div>
-      <div><h3>Точность изготовления</h3><p>Соблюдаем допуски, тепловые и&nbsp;компенсационные зазоры, соосность технологических отверстий.</p></div>
-    </div>
+  <div class="cybg">
+    <article class="cyc"><span class="stq" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><div><h3>Проектирование</h3><p>Этап 01</p></div></article>
+    <article class="cyc"><span class="stq" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><div><h3>Модели и&nbsp;формы</h3><p>Этап 02</p></div></article>
+    <article class="cyc"><span class="stq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><div><h3>Отливка</h3><p>Этап 03</p></div></article>
+    <article class="cyc"><span class="stq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><div><h3>Обжиг</h3><p>Этап 04</p></div></article>
   </div>
 </section>
 
@@ -1116,10 +1240,33 @@ html[data-c] .sec.dk .lbl.a{color:#fff}
   <div class="shead">
     <div><span class="lbl a">Сотрудничество</span><h2 class="h2 rv">Условия работы</h2></div>
   </div>
-  <div class="cells">
-    <div><b>01</b><h3>Образцы на&nbsp;испытание</h3><p>Поставляем образцы и&nbsp;принимаем заказы любой сложности.</p></div>
-    <div><b>02</b><h3>Гибкие сроки</h3><p>Подбираем условия поставок и&nbsp;корректируем сроки изготовления.</p></div>
-    <div><b>03</b><h3>Качество</h3><p>Продукция не&nbsp;уступает по&nbsp;качеству зарубежным аналогам.</p></div>
+  <div class="tg">
+    <article class="tc t1">
+      <div class="tph"><img src="img/hero-dirs/terms-samples.jpg" alt="Образцы огнеупорного материала на&nbsp;стальном поддоне" loading="lazy"></div>
+      <div class="tct"><i data-lucide="flask-conical"></i><h3>Образцы на&nbsp;испытание</h3><p>Поставляем образцы и&nbsp;принимаем заказы любой сложности.</p></div>
+    </article>
+    <article class="tc t2">
+      <div class="tct"><i data-lucide="clock"></i><h3>Гибкие сроки</h3><p>Подбираем условия поставок и&nbsp;корректируем сроки изготовления.</p></div>
+      <div class="tph"><img src="img/hero-dirs/terms-shipping.jpg" alt="Огнеупорные кросфидеры на&nbsp;поддоне, подготовленные к&nbsp;отгрузке" loading="lazy"></div>
+    </article>
+    <article class="tc t3">
+      <div class="tph"><img src="img/hero-dirs/terms-quality.jpg" alt="Контроль размеров огнеупорной сливной втулки штангенциркулем" loading="lazy"></div>
+      <div class="tct"><i data-lucide="badge-check"></i><h3>Качество</h3><p>Продукция не&nbsp;уступает по&nbsp;качеству зарубежным аналогам.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="ct dk" id="contact">
+  <div class="in">
+    <div class="l">
+      <span class="lbl">Контакты</span>
+      <h2 class="h2">Обсудим задачу по&nbsp;телефону</h2>
+      <a class="tel" href="tel:+73912147676">+7 (391) 214-76-76</a>
+    </div>
+    <ul class="info">
+      <li><i data-lucide="mail"></i><div><b>Почта</b><span><a href="mailto:aas@24remart.ru">aas@24remart.ru</a></span></div></li>
+      <li><i data-lucide="map-pin"></i><div><b>Адрес</b><span>Красноярск, ул.&nbsp;60&nbsp;лет&nbsp;Октября, 148ж, пом.&nbsp;17</span></div></li>
+    </ul>
   </div>
 </section>
 
@@ -1186,6 +1333,23 @@ document.querySelectorAll('.ci').forEach(c => {
   }
   cs.addEventListener('scroll', () => mark(Math.round(cs.scrollLeft / cs.clientWidth)), { passive: true });
 });
+/* «Полный цикл»: прогресс прокрутки сцены → модель поднимается, плашки переворачиваются */
+(() => {
+  const sc = document.querySelector('#cycle .fbs');
+  if (!sc) return;
+  const items = [...sc.querySelectorAll('[data-a]')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { items.forEach(el => el.style.setProperty('--t', 1)); return; }
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  let raf = 0;
+  const upd = () => {
+    raf = 0;
+    const r = sc.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    items.forEach(el => { const a = +el.dataset.a, b = +el.dataset.b; el.style.setProperty('--t', ease(Math.min(1, Math.max(0, (p - a) / (b - a)))).toFixed(4)); });
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(upd); };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); upd();
+})();
 const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()));
 $$('video').forEach(v => vio.observe(v));
 })();
