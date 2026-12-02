@@ -1123,18 +1123,14 @@ html #density.ind .lnk{color:#fff;white-space:nowrap;justify-self:start;align-se
 
 /* 30.11: факты первого экрана — плашки с уголками, как плашки направлений на главной */
 .plf .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:0;margin-top:clamp(28px,4vh,44px)}
-.plf .facts div,.plf .facts div+div{--k:18px;position:relative;display:grid;align-content:start;row-gap:5px;min-width:0;padding:clamp(16px,1.4vw,22px) clamp(16px,1.5vw,24px) clamp(18px,1.5vw,24px);border:1px solid rgba(255,255,255,.24);transition:background-color .3s}
+.plf .facts div,.plf .facts div+div{--k:18px;position:relative;display:grid;align-content:start;row-gap:5px;min-width:0;padding:clamp(16px,1.4vw,22px) clamp(16px,1.5vw,24px) clamp(18px,1.5vw,24px);border:1px solid rgba(255,255,255,.24)}
 .plf .facts div+div{margin-left:-1px}
 .plf .facts div::before{content:"";position:absolute;inset:-1px;pointer-events:none;
   background-image:linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff);
   background-size:var(--k) 1px,1px var(--k),var(--k) 1px,1px var(--k),var(--k) 1px,1px var(--k),var(--k) 1px,1px var(--k);
   background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;background-repeat:no-repeat}
-.plf .facts div::after{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.6,0,.2,1);pointer-events:none}
-.plf .facts div:hover{background-color:rgba(255,255,255,.07)}
-.plf .facts div:hover::after{transform:scaleX(1)}
 .plf .facts b{display:block;margin:0;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.35;color:rgba(255,255,255,.7)}
 .plf .facts span{display:block;font-size:var(--fs-b);font-weight:500;line-height:1.35;letter-spacing:-.01em;color:#fff}
-.plf .facts div:hover b{color:#fff}
 @media (max-width:1000px){.plf .facts{grid-template-columns:1fr}.plf .facts div+div{margin-left:0;margin-top:-1px;border-left:1px solid rgba(255,255,255,.24);border-top:1px solid rgba(255,255,255,.24)}}
 @media (max-width:680px){.plf .facts div,.plf .facts div+div{--k:14px;padding:12px 12px 14px;row-gap:3px}.plf .facts b,.plf .facts span{font-size:var(--fs-s)}}
 
