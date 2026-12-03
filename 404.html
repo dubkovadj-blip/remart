@@ -1225,10 +1225,8 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 .nf .h2{margin-top:clamp(28px,4vh,44px);text-transform:uppercase}
 .nf .ld{margin:20px auto 0;max-width:40ch;color:rgba(255,255,255,.72)}
 .nf .bt{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(28px,4vh,40px)}
-.nf .nl{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:clamp(40px,6vh,64px) 0 0;padding:clamp(24px,3vh,32px) 0 0;border-top:1px solid rgba(255,255,255,.16)}
-.nf .nl a{font-size:15px;color:rgba(255,255,255,.72);transition:color .25s}
-.nf .nl a:hover{color:var(--acc)}
-@media (max-width:600px){.nf .h2{font-size:26px}.nf .nl{gap:10px 20px}}
+.nf::before{display:none}
+@media (max-width:600px){.nf .h2{font-size:26px}}
 
 </style>
 </head>
@@ -1266,7 +1264,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
     <span class="lbl">Ошибка</span>
     <h1 class="n">404</h1>
     <p class="h2">Такой страницы не&nbsp;существует</p>
-    <p class="ld">Ссылка ведёт на&nbsp;страницу, которой больше нет. Начните с&nbsp;главной или выберите направление.</p>
+    <p class="ld">Ссылка ведёт на&nbsp;страницу, которой больше нет. Вернитесь на&nbsp;главную.</p>
     <div class="bt"><a class="btn" href="index.html">На&nbsp;главную <span>→</span></a><a class="btn w" href="tel:+73912147676">Позвонить <span>→</span></a></div>
   </div>
 </section>
