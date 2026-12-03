@@ -1158,7 +1158,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 @media (max-width:560px){.egs .bn{grid-template-columns:1fr;grid-auto-rows:auto}.egs .bc{min-height:0;gap:20px}.egs .bbig{min-height:360px}}
 
 /* детали + видео */
-.egp .g,.egi .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px);align-items:center}
+.egp .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px);align-items:end}
 .egp .tx{grid-column:1/6}
 .egp .tx .h2{margin-top:22px;max-width:16ch}
 .egp .tx .ld{margin-top:22px;max-width:40ch;color:rgba(255,255,255,.78)}
@@ -1166,58 +1166,84 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 .egp .pr3 li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:20px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.16)}
 .egp .pr3 b{font-size:var(--fs-b);font-weight:500}
 .egp .pr3 span{font-size:var(--fs-b);line-height:1.45;color:rgba(255,255,255,.7)}
-.egp .vw{grid-column:7/13}
-@media (max-width:900px){.egp .tx,.egp .vw{grid-column:1/-1}.egp .vw{margin-top:40px}}
+.egp,.egi{padding-bottom:0}
+.egp .g .pr3{grid-column:7/13;margin-top:0}
+@media (max-width:900px){.egp .tx,.egp .g .pr3{grid-column:1/-1}.egp .g .pr3{margin-top:36px}}
+@media (max-width:560px){.egp .pr3 li{grid-template-columns:1fr;row-gap:6px}}
 
-/* видео-карточка: постер, лаймовая кнопка, подпись; по клику грузится плеер */
-.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;overflow:hidden;background:#0c0d0e;cursor:pointer;color:#fff;text-align:left}
-.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.vid .vsh{position:absolute;inset:0;background:rgba(12,13,14,.12)}
-.vid .vpl{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:clamp(64px,6vw,88px);height:clamp(64px,6vw,88px);translate:-50% -50%;background:var(--acc);color:#121416;transition:scale .4s cubic-bezier(.2,.7,.2,1)}
-.vid .vpl svg{width:42%;height:42%;margin-left:6%}
-.vcap{display:flex;align-items:baseline;gap:16px;padding:16px 0 0;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:16px}
-.vcap .vk{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
-.vcap .vt{font-size:var(--fs-3);font-weight:500;letter-spacing:-.015em}
-.vcap .vd{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.6)}
-.vid:hover img{transform:scale(1.04)}.vid:hover .vpl{scale:1.08}
-.vid.on{cursor:default}.vid.on>*:not(video){display:none}
-.vid video{position:absolute;inset:0;width:100%;height:100%;background:#000}
-@media (max-width:560px){.vcap{flex-wrap:wrap;gap:4px 12px}.vcap .vt{font-size:17px}}
+/* видео на весь экран: рамка с уголками раскрывается по скроллу, внутри короткий ролик без звука, кнопка открывает полное видео (по референсу Afford, 03.12) */
+.vfs{--k:1;--x:max(var(--pad),8.5vw);--y:clamp(104px,14vh,150px);--yb:clamp(56px,8vh,88px);position:relative;margin:0 calc(var(--pad) * -1);background:#121416}
+.vfs.live{height:250vh;height:250svh}
+.vfs-s{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.vfs.live .vfs-s{position:sticky;top:0}
+.vfs-m{position:absolute;inset:0;cursor:pointer;clip-path:inset(calc(var(--k) * var(--y)) calc(var(--k) * var(--x)) calc(var(--k) * var(--yb)))}
+.vfs-m video{width:100%;height:100%;object-fit:cover;filter:brightness(.92);transform:scale(calc(1 - var(--k) * .1))}
+.vfs-m.gr video{filter:grayscale(1) brightness(.62) contrast(1.2)}
+.vfs-m::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,13,14,.55),rgba(12,13,14,0) 45%),linear-gradient(180deg,rgba(12,13,14,.5),rgba(12,13,14,0) 24%)}
+.vfs-c,.vfs-b::before{--c:rgba(255,255,255,.9);--q:22px;position:absolute;pointer-events:none;
+  background-image:linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c));
+  background-size:var(--q) 1px,1px var(--q),var(--q) 1px,1px var(--q),var(--q) 1px,1px var(--q),var(--q) 1px,1px var(--q);
+  background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;background-repeat:no-repeat}
+.vfs-c{inset:calc(var(--k) * var(--y) - 11px) calc(var(--k) * var(--x) - 11px) calc(var(--k) * var(--yb) - 11px)}
+.vfs-a{position:absolute;right:calc(var(--x) + clamp(30px,2.6vw,48px));bottom:calc(var(--yb) + clamp(20px,1.8vw,32px));display:grid;justify-items:center;gap:clamp(26px,2vw,32px);color:#fff}
+.vfs-b{position:relative;display:block;width:clamp(116px,10.2vw,176px);aspect-ratio:1;background:var(--acc);color:#121416;transition:background .4s var(--out),color .4s var(--out)}
+.vfs-b::before{content:"";--q:14px;inset:-9px;transition:inset .4s var(--out)}
+.vfs-b svg{position:absolute;left:50%;top:48%;width:20%;translate:-42% -50%}
+.vfs-b i{position:absolute;left:0;right:0;bottom:13%;text-align:center;font-style:normal;font-size:14px;line-height:1;font-variant-numeric:tabular-nums}
+.vfs-t{font-size:var(--fs-b);line-height:1.35;text-align:center}
+.vfs-b:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media (hover:hover){.vfs-s:has(.vfs-m:hover) .vfs-b,.vfs-b:hover{background:#121416;color:var(--acc)}.vfs-s:has(.vfs-m:hover) .vfs-b::before,.vfs-b:hover::before{--c:var(--acc);inset:-18px}}
+@media (max-width:800px),(max-aspect-ratio:11/10){.vfs{--x:9vw;--y:4vw;--yb:4vw;margin-top:clamp(20px,4vw,40px)}.vfs.live{height:auto}.vfs-s,.vfs.live .vfs-s{position:relative;height:auto;min-height:0;aspect-ratio:16/10}.vfs-c{display:none}.vfs-a{right:calc(var(--x) + 14px);bottom:calc(var(--yb) + 16px)}.vfs-b{width:clamp(76px,14vw,116px)}.vfs-b i{font-size:13px;bottom:11%}.vfs-t{display:none}}
+/* окно с полным видео */
+.vdl{width:min(1200px,92vw,calc((100svh - 120px) * 16 / 9));max-width:none;padding:0;border:0;background:#000;overflow:visible;color:#fff}
+.vdl::backdrop{background:rgba(12,13,14,.82);backdrop-filter:blur(6px)}
+.vdl[open]{animation:vdl .5s var(--out)}.vdl[open]::backdrop{animation:vdb .4s}
+@keyframes vdl{from{opacity:0;transform:translateY(24px) scale(.96)}}@keyframes vdb{from{opacity:0}}
+.vdl video{width:100%;aspect-ratio:16/9;background:#000}
+.vdl button{position:absolute;right:0;bottom:calc(100% + 10px);width:44px;height:44px;display:grid;place-items:center;background:var(--acc);color:#121416}
+.vdl button svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.vdl[open],.vdl[open]::backdrop{animation:none}}
 
-/* аудит: четыре шага, лаймовая линия прорисовывается при появлении */
-.ega .ast{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px);margin:clamp(40px,4vw,64px) 0 0;padding:28px 0 0}
-.ega .ast::before,.ega .ast::after{content:"";position:absolute;left:0;top:0;height:2px}
-.ega .ast::before{right:0;background:var(--line)}
-.ega .ast::after{width:0;background:var(--acc);transition:width 1.6s cubic-bezier(.6,0,.2,1)}
-.ega .ast.in::after{width:100%}
-.ega .ast li{position:relative}
-.ega .ast li::before{content:"";position:absolute;left:0;top:-33px;width:12px;height:12px;background:var(--bg);border:2px solid var(--ink)}
-.ega .ast b{font-size:13px;font-weight:500;color:var(--ink3)}
-.ega .ast h3{margin-top:12px;font-size:var(--fs-3);font-weight:500;letter-spacing:-.015em}
-.ega .ast p{margin-top:10px;font-size:var(--fs-b);line-height:1.5;color:var(--ink2);max-width:30ch}
-.ega .ab3{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px);margin-top:clamp(56px,6vw,96px)}
-.ega .ab-an{grid-column:1/7;background:#fff;padding:clamp(24px,2.2vw,36px)}
-.ega .ab-an ul{list-style:none;margin:20px 0 0;padding:0}
-.ega .ab-an li{position:relative;padding:14px 0 14px 32px;border-top:1px solid var(--line);font-size:var(--fs-b);line-height:1.45}
-.ega .ab-an li::before{content:"";position:absolute;left:0;top:17px;width:14px;height:14px;border:1.5px solid var(--ink)}
-.ega .ab-an li::after{content:"";position:absolute;left:4px;top:20px;width:5px;height:8px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;rotate:45deg}
-.ega .ab-res{grid-column:7/13;display:grid;grid-template-rows:auto 1fr;gap:clamp(12px,1.2vw,20px)}
-.ega .big{background:#121416;color:#fff;padding:clamp(24px,2.2vw,36px)}
-.ega .big b{display:block;font-size:clamp(88px,9vw,160px);font-weight:500;line-height:.85;letter-spacing:-.06em;color:var(--acc)}
-.ega .big span{display:block;margin-top:18px;max-width:34ch;font-size:var(--fs-b);line-height:1.45;color:rgba(255,255,255,.78)}
-.ega .nt{background:#fff;padding:clamp(24px,2.2vw,36px)}
-.ega .nt p{margin-top:14px;font-size:var(--fs-b);line-height:1.55;color:var(--ink2);max-width:46ch}
-@media (max-width:900px){.ega .ast{grid-template-columns:1fr 1fr;row-gap:36px}.ega .ast::before,.ega .ast::after{display:none}.ega .ast li::before{display:none}.ega .ab-an,.ega .ab-res{grid-column:1/-1}.ega .ab-res{margin-top:16px}}
-@media (max-width:560px){.ega .ast{grid-template-columns:1fr}}
+/* аудит: фото и четыре шага (12.2026: как блок «Производство» на главной: предмет стоит на месте, карточки наезжают) */
+.ega{--g:12px;--card:rgba(242,243,241,.62);padding-bottom:var(--sec)}
+.ega .shead{position:relative;z-index:3;margin-bottom:0}
+.ega .shead .ld{max-width:44ch;text-wrap:balance}
+.ega .stage{position:relative;margin-top:calc(-1 * clamp(70px,11vh,130px))}
+.ega .obj{position:sticky;top:0;height:100vh;display:grid;place-items:center;pointer-events:none}
+.ega .obj img{width:min(84vw,1320px);height:auto;max-height:80vh;object-fit:contain}
+.ega .cards{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:-100vh;padding-top:74vh}
+.ega .cd{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(300px,25vw,400px);padding:clamp(18px,1.5vw,26px);background:var(--card);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.ega .cd .t{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.ega .cd h3{max-width:20ch;text-wrap:balance;font-size:var(--fs-3);font-weight:500;line-height:1.12;letter-spacing:-.02em}
+.ega .cd p{max-width:44ch;font-size:var(--fs-b);line-height:1.45;color:#3C3F41;text-wrap:pretty}
+.ega .bars{flex:none;display:flex;gap:4px;padding:8px 14px 0 0}.ega .bars i{display:block;width:8px;height:8px;background:rgba(17,17,17,.14)}.ega .bars i.on{background:var(--acc)}
+.ega .c1{grid-area:1/2}.ega .c2{grid-area:1/3}.ega .c3{grid-area:2/1}.ega .c4{grid-area:2/3}
+.ega .can>h3{max-width:none}.ega .can{grid-area:3/1/4/3;background:rgba(242,243,241,.86)}.ega .c60{grid-area:3/3}.ega .cnt{grid-area:4/1/5/4}
+.ega .can ul{flex:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;column-gap:clamp(16px,1.8vw,28px)}
+.ega .can li{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:22px 0 26px;border-top:1px solid var(--line);font-size:var(--fs-b);line-height:1.4}.ega .can li span{max-width:26ch;text-wrap:balance}
+.ega .can svg{width:48px;height:48px;stroke-width:1.2}
+.ega .c60,.ega .cnt{-webkit-backdrop-filter:none;backdrop-filter:none}
+.ega .c60{background:#141618;color:#fff}.ega .c60 p{color:#fff;max-width:44ch}
+.ega .cnt{position:relative;overflow:hidden;background:#141618;color:#fff}.ega .cnt>h3,.ega .cnt>p{position:relative;z-index:1}.ega .cnt p{color:rgba(255,255,255,.9);max-width:44ch}
+.ega .cnt{background:#14161C;min-height:clamp(340px,27vw,460px)}.ega .cnt>h3{max-width:26ch}
+.ega .cnt .cph{position:absolute;right:0;top:0;height:100%;width:auto;max-width:72%;object-fit:cover;object-position:100% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 13%);mask:linear-gradient(90deg,transparent,#000 13%)}
+@media (max-width:1000px){.ega .stage{margin-top:16px}.ega .obj{position:relative;height:auto;padding:24px 0}.ega .obj img{width:100%;max-height:none}.ega .cards{grid-template-columns:1fr;margin-top:0;padding-top:8px}.ega .cards .cd{grid-area:auto;min-height:200px}.ega .cards .c60{min-height:260px}.ega .cnt .cph{position:relative;order:-1;width:calc(100% + 2*clamp(18px,1.5vw,26px));max-width:none;height:auto;margin:calc(-1*clamp(18px,1.5vw,26px)) calc(-1*clamp(18px,1.5vw,26px)) 0;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}.ega .can ul{grid-template-columns:1fr 1fr}}
+@media (min-width:640px) and (max-width:1000px){.ega .cards{grid-template-columns:1fr 1fr}.ega .cards .can,.ega .cards .c60,.ega .cards .cnt{grid-column:1/-1}.ega .cards .c60{min-height:0}.ega .can ul{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:420px){.ega .can ul{grid-template-columns:1fr}.ega .can li{flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;padding:16px 0}.ega .can svg{flex:none;width:38px;height:38px}}
 
-/* импортозамещение: большое видео слева, случаи справа */
-.egi .g{margin-top:clamp(40px,4vw,64px);align-items:start}
-.egi .vw{grid-column:1/8}
-.egi .ecs{grid-column:8/13}.egi .ecs .lbl{display:block}
-.egi .ecs ul{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
-.egi .ecs li{display:grid;grid-template-columns:40px 1fr;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:var(--fs-b);line-height:1.45}
-.egi .ecs li b{font-size:13px;font-weight:500;color:var(--acc)}
-@media (max-width:900px){.egi .vw,.egi .ecs{grid-column:1/-1}.egi .ecs{margin-top:32px}}
+/* импортозамещение: фото слева, список справа */
+.im3{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px)}
+.im3-p{grid-column:1/5;align-self:start;aspect-ratio:3/4;overflow:hidden}.im3-p img{width:100%;height:100%;object-fit:cover;filter:saturate(.75);display:block}
+.im3-t{grid-column:6/13;display:flex;flex-direction:column}
+.im3-t .h2{margin-top:22px}.im3-t .ld{margin-top:22px;max-width:38ch;text-wrap:balance;color:rgba(255,255,255,.74)}
+.im3-q{margin:clamp(32px,2.8vw,48px) 0 22px;font-size:clamp(20px,1.6vw,26px);font-weight:500;letter-spacing:-.015em;line-height:1.2}
+.im3 ol{flex:1;display:grid;grid-auto-rows:1fr;list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.18)}
+.im3 li{display:grid;grid-template-columns:48px 1fr;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:clamp(16px,1.2vw,19px);line-height:1.35}
+.im3 li b{font-size:14px;font-weight:500;color:#fff}
+@media (max-width:900px){.im3{display:block}.im3-p{max-width:420px}.im3-t{margin-top:32px}.im3-q{margin-top:36px}.im3 li{grid-template-columns:40px 1fr}}
+/* наложение блоков, как на главной: блок с классом hold останавливается, следующий наезжает сверху (03.12) */
+html.ovl body>section,html.ovl body>footer{position:relative;z-index:var(--z,2)}
+html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
 </style>
 </head>
 <body>
@@ -1249,7 +1275,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 </div>
 
 <!-- 01. ПЕРВЫЙ ЭКРАН: сканер над корпусом, плашки с уголками -->
-<section class="ph dk mwh plf" id="top">
+<section class="ph dk mwh plf hold" id="top">
   <img class="poster" src="img/hero-dirs/engineering-hero.jpg" alt="3D-сканирование корпусной детали">
   <div class="in">
     <div class="row">
@@ -1286,41 +1312,56 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
     <div class="tx">
       <span class="lbl a">Детали на&nbsp;заказ</span>
       <h2 class="h2 rv">Проектирование и&nbsp;изготовление деталей</h2>
-      <p class="ld">Изготавливаем технологические детали на&nbsp;заказ любой сложности.</p>
-      <ul class="pr3">
+      <p class="ld">Изготавливаем технологические детали<br>на&nbsp;заказ любой сложности.</p>
+    </div>
+    <ul class="pr3">
         <li><b>Конструкторский отдел</b><span>Прототипирование и&nbsp;3D‑моделирование, в&nbsp;том числе по&nbsp;чертежам заказчика</span></li>
         <li><b>Производственный цех</b><span>Изготовление детали на&nbsp;собственном оборудовании</span></li>
         <li><b>Объём заказа</b><span>Единичный тираж или мелкосерийное производство</span></li>
-      </ul>
+    </ul>
+  </div>
+  <div class="vfs" data-src="img/video/korpus-reduktora.mp4">
+    <div class="vfs-s">
+      <div class="vfs-m"><video muted loop playsinline preload="none" poster="img/video/korpus-loop.jpg" src="img/video/korpus-loop.mp4" tabindex="-1" aria-hidden="true"></video></div>
+      <i class="vfs-c" aria-hidden="true"></i>
+      <div class="vfs-a"><button class="vfs-b" type="button" aria-label="Смотреть видео «Корпус редуктора», 2:08"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0v24l20-12z" fill="currentColor"/></svg><i>2:08</i></button><span class="vfs-t">Корпус редуктора</span></div>
     </div>
-    <div class="vw"><button class="vid" type="button" data-src="img/video/korpus-reduktora.mp4" aria-label="Смотреть видео «Корпус редуктора»"><img src="img/video/korpus-reduktora-poster.jpg" alt="" loading="lazy"><span class="vsh" aria-hidden="true"></span><span class="vpl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button><div class="vcap"><span class="vk">Видео</span><span class="vt">Корпус редуктора</span><span class="vd">2:08</span></div></div>
   </div>
 </section>
 
-<!-- 04. ТЕХНОЛОГИЧЕСКИЙ АУДИТ: четыре шага с лаймовой линией, ниже что анализируем и результат -->
-<section class="sec ega" id="audit">
-  <div class="shead"><div><span class="lbl a">Аудит</span><h2 class="h2 rv">Технологический аудит</h2><p class="ld">Оптимизация действующего техпроцесса ограничена возможностями парка конкретного предприятия, поэтому работа начинается с&nbsp;выбора критерия.</p></div></div>
-  <ol class="ast">
-    <li><b>01</b><h3>Критерий</h3><p>Минимальная себестоимость, максимальная производительность или наибольшая загрузка</p></li>
-    <li><b>02</b><h3>Аудит</h3><p>Анализ существующего технического процесса по&nbsp;выбранному критерию</p></li>
-    <li><b>03</b><h3>Узкие места</h3><p>Определяем слабые места технологии, которые мешают производству</p></li>
-    <li><b>04</b><h3>Меры</h3><p>Предлагаем решения: от&nbsp;оптимизации процесса до&nbsp;новых методов обработки</p></li>
-  </ol>
-  <div class="ab3">
-    <div class="ab-an"><span class="lbl">Что анализируем</span><ul><li>Расстановка оборудования</li><li>Работа отдела контроля качества</li><li>Степень загрузки оборудования</li><li>Соответствие производства текущему техпроцессу</li><li>Рациональность оборудования, режущего инструмента и&nbsp;оснастки</li><li>Рациональность управляющих программ для&nbsp;станков с&nbsp;ЧПУ</li></ul></div>
-    <div class="ab-res">
-      <div class="big"><b>60%</b><span>сокращение затрат за&nbsp;счёт внедрения альтернативной технологии, пример из&nbsp;практики</span></div>
-      <div class="nt"><span class="lbl">Новый техпроцесс</span><p>Разрабатываем с&nbsp;нуля: подбор оборудования, планировка, технологическая документация, инструмент и&nbsp;оснастка, управляющие программы для&nbsp;ЧПУ и&nbsp;поддержка на&nbsp;всех стадиях внедрения.</p></div>
+<!-- 04. ТЕХНОЛОГИЧЕСКИЙ АУДИТ: как блок «Производство» на главной -->
+<section class="sec w ega" id="audit">
+  <div class="shead"><div><span class="lbl a">Аудит</span><h2 class="h2 rv">Технологический аудит</h2><p class="ld">Оптимизация существующих технологических процессов является сложной задачей. Поиск оптимального технологического процесса должен быть ограничен определёнными технологическими условиями парка конкретного предприятия.</p></div></div>
+  <div class="stage">
+    <div class="obj"><img src="img/own/audit-cell2.jpg" width="1536" height="760" alt="Производственный участок: стеллаж с&nbsp;заготовками, станок с&nbsp;ЧПУ, стол с&nbsp;деталями и&nbsp;место контроля"></div>
+    <div class="cards">
+      <article class="cd c1"><div class="t"><h3>Критерий</h3><span class="bars" aria-label="1 из 4"><i class="on"></i><i></i><i></i><i></i></span></div><p>Решение задачи по&nbsp;оптимизации технологического процесса заключается в&nbsp;следующем: минимальная себестоимость, максимальная производительность, наибольшая загрузка или одновременно несколько критериев.</p></article>
+      <article class="cd c2"><div class="t"><h3>Аудит существующего технического процесса</h3><span class="bars" aria-label="2 из 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></div><p>Далее после выбора критерия по&nbsp;оптимизации технологического процесса специалисты нашей компании выполняют аудит существующего технического процесса.</p></article>
+      <article class="cd c3"><div class="t"><h3>Узкие места</h3><span class="bars" aria-label="3 из 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><p>Далее, согласно выбранному критерию оптимизации специалисты определяют узкие места технологии и&nbsp;предлагают ряд мер по&nbsp;их&nbsp;устранению.</p></article>
+      <article class="cd c4"><div class="t"><h3>Меры</h3><span class="bars" aria-label="4 из 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p>Повышение эффективности технологического процесса может достигаться как оптимизацией существующего технологического процесса, так и&nbsp;внедрением высокопроизводительных методов механической обработки, применением альтернативных методов изготовления, оптимизацией технологического оборудования и&nbsp;интеграцией современных технологий.</p></article>
+      <article class="cd can"><h3>В&nbsp;процессе аудита наши специалисты анализируют:</h3><ul><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 6h36v36H6z"/><path d="M6 24h14M28 24h14M24 6v10"/><path d="M11 11h8v8h-8zM31 31h6v6h-6zM11 31h12v6H11z"/></svg><span>Оптимально ли&nbsp;выполнена расстановка оборудования</span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 15h38v7H5z"/><path d="M9 22v18l5-5V22M25 22v13l5 5V22"/><path d="M14 15v3M20 15v3M26 15v3M32 15v3M38 15v3"/></svg><span>Работу отдела контроля качества</span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 36a18 18 0 1 1 36 0"/><path d="M24 36 34 24"/><circle cx="24" cy="36" r="2.5"/><path d="M6 36h4M38 36h4M24 18v4M11.3 23.3l2.8 2.8"/></svg><span>Степень загрузки оборудования</span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M10 5h20l8 8v30H10z"/><path d="M30 5v8h8"/><path d="m17 28 5 5 10-11"/></svg><span>Степень соответствия производства текущему технологическому процессу</span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 5h12v14H18z"/><path d="M18 19h12v18l-6 6-6-6z"/><path d="m18 28 12-8M18 36l12-8M22 41l8-5"/></svg><span>Рациональность применяемого оборудования, режущего инструмента, технологической оснастки</span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 8h38v32H5z"/><path d="M5 16h38"/><path d="m14 23-5 5 5 5M34 23l5 5-5 5M27 22l-6 12"/></svg><span>Рациональность написания управляющих программ для&nbsp;станков&nbsp;с&nbsp;ЧПУ</span></li></ul></article>
+      <article class="cd c60"><h3>Поэтапная оптимизация</h3><p>Также возможно выполнение поэтапной оптимизации существующей технологии. Поэтапная оптимизация технологических процессов на&nbsp;производстве за&nbsp;определённый период времени приводит к&nbsp;оптимизации всего производства. В&nbsp;нашей практике есть примеры сокращения затрат на&nbsp;60% за&nbsp;счёт внедрения альтернативной технологии.</p></article>
+      <article class="cd cnt"><img class="cph" src="img/own/audit-stages.jpg" width="1536" height="620" alt="Деталь на&nbsp;четырёх этапах обработки: от&nbsp;заготовки до&nbsp;готового изделия" loading="lazy"><h3>Разработка нового технологического процесса</h3><p>Также специалисты нашей компании готовы разработать новый технологический процесс, включая подбор оборудования, разработку оптимальной планировки, разработку технологической документации, подбор инструмента, разработку технологической оснастки, написание управляющих программ для&nbsp;станков&nbsp;с&nbsp;ЧПУ, и&nbsp;выполнить техническую поддержку на&nbsp;всех стадиях внедрения технологии.</p></article>
     </div>
   </div>
 </section>
 
 <!-- 05. ИМПОРТОЗАМЕЩЕНИЕ + видео «Что такое реверс-инжиниринг» -->
 <section class="sec dk egi" id="import">
-  <div class="shead"><div><span class="lbl a">Реверс‑инжиниринг</span><h2 class="h2 rv">Импортозамещение</h2><p class="ld">Полный комплекс конструкторских работ по&nbsp;замене импортных деталей и&nbsp;оборудования в&nbsp;любой отрасли.</p></div></div>
-  <div class="g">
-    <div class="vw"><button class="vid big" type="button" data-src="img/video/reverse-engineering.mp4" aria-label="Смотреть видео «Что такое реверс‑инжиниринг»"><img src="img/video/reverse-engineering-poster.jpg" alt="" loading="lazy"><span class="vsh" aria-hidden="true"></span><span class="vpl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button><div class="vcap"><span class="vk">Видео</span><span class="vt">Что такое реверс‑инжиниринг</span><span class="vd">3:26</span></div></div>
-    <div class="ecs"><span class="lbl">К&nbsp;нам обращаются, когда</span><ul><li><b>01</b><span>Нужно заменить дорогостоящее импортное изделие</span></li><li><b>02</b><span>Требуется изготовить аналог импортного оборудования</span></li><li><b>03</b><span>Нужно изготовить деталь по&nbsp;образцу</span></li><li><b>04</b><span>Детали оборудования сняты с&nbsp;производства или не&nbsp;поставляются из‑за санкций</span></li><li><b>05</b><span>Изделие нужно усовершенствовать, но&nbsp;конструкторской документации нет</span></li></ul></div>
+  <div class="im3">
+    <div class="im3-p rvl"><img src="img/mw-gallery/g36.jpg" width="1050" height="1400" alt="Фрезерная обработка детали на станке" loading="lazy"></div>
+    <div class="im3-t">
+      <span class="lbl a">Реверс‑инжиниринг</span><h2 class="h2 rv">Импортозамещение</h2><p class="ld">Полный комплекс конструкторских работ по&nbsp;замене импортных деталей и&nbsp;оборудования в&nbsp;любой отрасли.</p>
+      <h3 class="im3-q">К&nbsp;нам обращаются, когда</h3>
+      <ol><li><b>01</b><span>Нужно заменить дорогостоящее импортное изделие</span></li><li><b>02</b><span>Требуется изготовить аналог импортного оборудования</span></li><li><b>03</b><span>Нужно изготовить деталь по&nbsp;образцу</span></li><li><b>04</b><span>Детали оборудования сняты с&nbsp;производства или не&nbsp;поставляются из‑за санкций</span></li><li><b>05</b><span>Изделие нужно усовершенствовать, но&nbsp;конструкторской документации&nbsp;нет</span></li></ol>
+    </div>
+  </div>
+  <div class="vfs" data-src="img/video/reverse-engineering.mp4">
+    <div class="vfs-s">
+      <div class="vfs-m gr"><video muted loop playsinline preload="none" poster="img/video/reverse-loop.jpg" src="img/video/reverse-loop.mp4" tabindex="-1" aria-hidden="true"></video></div>
+      <i class="vfs-c" aria-hidden="true"></i>
+      <div class="vfs-a"><button class="vfs-b" type="button" aria-label="Смотреть видео «Что такое реверс‑инжиниринг», 3:26"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0v24l20-12z" fill="currentColor"/></svg><i>3:26</i></button><span class="vfs-t">Что такое<br>реверс‑инжиниринг</span></div>
+    </div>
   </div>
 </section>
 
@@ -1462,16 +1503,53 @@ $$('video').forEach(v => vio.observe(v));
   els.forEach(el => el.querySelectorAll('img').forEach(i => i.addEventListener('load', check))); check();
 })();
 
-/* видео: по клику вместо постера грузится плеер со звуком */
-document.querySelectorAll('.vid').forEach(b => b.addEventListener('click', () => {
-  if (b.classList.contains('on')) return;
-  const v = document.createElement('video');
-  v.src = b.dataset.src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
-  b.classList.add('on'); b.appendChild(v); v.play().catch(() => {});
-}));
-/* аудит: лаймовая линия шагов при появлении */
-(() => { const el = document.querySelector('.ega .ast'); if (!el) return;
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } }), { threshold: .4 }); io.observe(el); })();
+/* видео на весь экран: рамка раскрывается по скроллу, по клику открывается окно с полным видео */
+(() => {
+  const all = [...document.querySelectorAll('.vfs')]; if (!all.length) return;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const flat = matchMedia('(max-width:800px),(max-aspect-ratio:11/10)');
+  const dl = document.createElement('dialog'); dl.className = 'vdl';
+  dl.innerHTML = '<button type="button" aria-label="Закрыть видео"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l14 14M15 1 1 15"/></svg></button>';
+  document.body.appendChild(dl);
+  dl.addEventListener('close', () => { const v = dl.querySelector('video'); if (v) { v.pause(); v.remove(); } document.documentElement.style.overflow = ''; st.forEach(o => o.vis && !calm && o.v.play().catch(() => {})); });
+  dl.addEventListener('click', e => { if (e.target === dl || e.target.closest('button')) dl.close(); });
+  const open = w => {
+    st.forEach(o => o.v.pause());
+    const v = document.createElement('video');
+    v.src = w.dataset.src; v.controls = true; v.playsInline = true; v.preload = 'auto';
+    dl.appendChild(v); document.documentElement.style.overflow = 'hidden'; dl.showModal(); v.play().catch(() => {});
+  };
+  const st = all.map(w => { const o = { w, s: w.querySelector('.vfs-s'), v: w.querySelector('video'), k: 1, vis: false };
+    w.querySelector('.vfs-m').addEventListener('click', () => open(w)); w.querySelector('.vfs-b').addEventListener('click', () => open(w));
+    if (!calm) w.classList.add('live'); return o; });
+  const clamp = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x);
+  const target = o => {
+    if (calm) return 1;
+    const h = innerHeight, r = o.w.getBoundingClientRect(), sh = o.s.offsetHeight;
+    if (flat.matches) return 1 - ease(clamp((h * .78 - r.top) / (h * .62)));
+    const inn = clamp((h * .3 - r.top) / (h * 1.45)), out = clamp((h - r.bottom) / h);
+    return 1 - ease(inn) + .4 * out;
+  };
+  let run = false;
+  const tick = () => {
+    let more = false;
+    st.forEach(o => { const t = target(o); o.k += (t - o.k) * .1; if (Math.abs(t - o.k) > .001) more = true; else o.k = t; o.w.style.setProperty('--k', o.k.toFixed(4));
+      const r = o.s.getBoundingClientRect(), vis = r.bottom > 0 && r.top < innerHeight;
+      if (vis !== o.vis) { o.vis = vis; if (!calm && !dl.open) vis ? o.v.play().catch(() => {}) : o.v.pause(); } });
+    run = more; if (more) requestAnimationFrame(tick);
+  };
+  const go = () => { if (!run) { run = true; requestAnimationFrame(tick); } };
+  addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); addEventListener('load', go); go();
+})();
+/* наложение блоков: только на больших экранах и без режима «меньше движения» */
+(() => {
+  const hs = [...document.querySelectorAll('body>.hold')]; if (!hs.length) return;
+  const mq = matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)');
+  [...document.querySelectorAll('body>section,body>footer')].forEach((b, i) => b.style.setProperty('--z', i + 2));
+  const set = () => { document.documentElement.classList.toggle('ovl', mq.matches); hs.forEach(b => b.style.setProperty('--st', Math.min(0, innerHeight - b.offsetHeight) + 'px')); };
+  mq.addEventListener('change', set); addEventListener('resize', set); addEventListener('load', set);
+  const ro = new ResizeObserver(set); hs.forEach(b => ro.observe(b)); set();
+})();
 </script>
 
 </body>
