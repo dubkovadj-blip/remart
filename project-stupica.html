@@ -1241,7 +1241,8 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 .pa .ph2 img{display:block;width:100%;height:auto}
 .pa .back{display:inline-block;margin-top:clamp(56px,5.4vw,88px);font-size:var(--fs-l);font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:2px}
 @media (max-width:1000px){.pa h1{grid-column:1/-1;position:static;font-size:clamp(26px,5.2vw,44px)}.pa .c{grid-column:1/-1;margin-top:clamp(28px,5vw,44px)}}
-@media (max-width:680px){.pa br.d{display:none}.pa .ph2{grid-template-columns:1fr}.pa h1{font-size:min(30px,7.7vw)}}
+@media (max-width:680px){.pa br.d{display:none}.pa .ph2{grid-template-columns:1fr}.pa h1{font-size:min(30px,7.7vw)}.pa h1.sm{font-size:min(26px,6.6vw)}}
+.rvl{overflow:hidden}
 </style>
 </head>
 <body>
@@ -1277,10 +1278,10 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
     <h1><span>Ступица трёхлопастного</span> <span>пропеллера</span></h1>
     <div class="c">
       <p class="ld">Работы по&nbsp;ре‑инжинирингу, создание 3D‑модели и&nbsp;изготовление ступицы «в&nbsp;металле».</p>
-      <div class="im"><img src="img/proj-stupica/18.jpg" alt="Готовая ступица трёхлопастного пропеллера"></div>
+      <div class="im rvl"><img src="img/proj-stupica/18.jpg" alt="Готовая ступица трёхлопастного пропеллера"></div>
       <div class="b"><h2>Задача</h2><p>Изготовление детали по&nbsp;примеру готового изделия. Материал: алюминий&nbsp;Д16Т.</p></div>
       <div class="b"><h2>Решение</h2><p>Для&nbsp;создания ступицы трёхлопастного пропеллера используется специфический инструмент и&nbsp;оснастка, что позволяет сократить время работы обрабатывающего центра и&nbsp;соответственно стоимость готового изделия.</p></div>
-      <div class="im"><img src="img/proj-stupica/10.jpg" alt="Обработка ступицы на станке" loading="lazy"></div>
+      <div class="im rvl"><img src="img/proj-stupica/10.jpg" alt="Обработка ступицы на станке" loading="lazy"></div>
       <div class="b"><h2>Что было сделано</h2>
         <ol class="st">
           <li><b>01</b>Работы по&nbsp;ре‑инжинирингу</li>
@@ -1290,7 +1291,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
         </ol>
       </div>
       <div class="b"><h2>Результат</h2><p>Из&nbsp;одной заготовки получено две сборочные единицы.<br>Наладочные работы и&nbsp;составление технической карты <br class="d">были выполнены в&nbsp;течение двух рабочих дней.</p><p>На&nbsp;стадии наладки производственный процесс <br class="d">составил 14&nbsp;часов, но&nbsp;в&nbsp;дальнейшем <br class="d">был сокращён до&nbsp;9&nbsp;часов.</p></div>
-      <div class="b"><h2>Фотографии</h2><div class="ph2" style="margin-top:24px"><img src="img/proj-stupica/12.jpg" alt="Заготовка после обработки" loading="lazy"><img src="img/proj-stupica/14.jpg" alt="Две части ступицы" loading="lazy"></div></div>
+      <div class="b"><h2>Фотографии</h2><div class="ph2" style="margin-top:24px"><div class="rvl" style="--d:0.00s"><img src="img/proj-stupica/12.jpg" alt="Заготовка после обработки" loading="lazy"></div><div class="rvl" style="--d:0.14s"><img src="img/proj-stupica/14.jpg" alt="Две части ступицы" loading="lazy"></div></div></div>
       <a class="back" href="projects.html">← Все проекты</a>
     </div>
   </div>
@@ -1414,10 +1415,13 @@ $$('video').forEach(v => vio.observe(v));
 
 /* раскрытие фото шторкой: класс .in при входе в экран */
 (() => {
-  const els = document.querySelectorAll('.rvl'); if (!els.length) return;
-  // клип-путь закрытого фото даёт нулевую видимость, поэтому смотрим на вход в нижние 85% экрана
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -15% 0px' });
-  els.forEach(el => io.observe(el));
+  let els = [...document.querySelectorAll('.rvl')]; if (!els.length) return;
+  // раскрываем, когда верх фото поднялся в нижние 85% экрана; фото, которые ещё не загрузились, ждут своей высоты
+  const check = () => { els = els.filter(el => { const r = el.getBoundingClientRect(); if (!r.height || r.top > innerHeight * .85) return true; el.classList.add('in'); ro.unobserve(el); return false; }); };
+  const ro = new ResizeObserver(check);
+  els.forEach(el => ro.observe(el));
+  addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); addEventListener('load', check);
+  els.forEach(el => el.querySelectorAll('img').forEach(i => i.addEventListener('load', check))); check();
 })();
 
 /* видео: по клику вместо постера грузится плеер со звуком */

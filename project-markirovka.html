@@ -1242,6 +1242,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 .pa .back{display:inline-block;margin-top:clamp(56px,5.4vw,88px);font-size:var(--fs-l);font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:2px}
 @media (max-width:1000px){.pa h1{grid-column:1/-1;position:static;font-size:clamp(26px,5.2vw,44px)}.pa .c{grid-column:1/-1;margin-top:clamp(28px,5vw,44px)}}
 @media (max-width:680px){.pa br.d{display:none}.pa .ph2{grid-template-columns:1fr}.pa h1{font-size:min(30px,7.7vw)}.pa h1.sm{font-size:min(26px,6.6vw)}}
+.rvl{overflow:hidden}
 </style>
 </head>
 <body>
@@ -1402,10 +1403,13 @@ $$('video').forEach(v => vio.observe(v));
 
 /* раскрытие фото шторкой: класс .in при входе в экран */
 (() => {
-  const els = document.querySelectorAll('.rvl'); if (!els.length) return;
-  // клип-путь закрытого фото даёт нулевую видимость, поэтому смотрим на вход в нижние 85% экрана
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -15% 0px' });
-  els.forEach(el => io.observe(el));
+  let els = [...document.querySelectorAll('.rvl')]; if (!els.length) return;
+  // раскрываем, когда верх фото поднялся в нижние 85% экрана; фото, которые ещё не загрузились, ждут своей высоты
+  const check = () => { els = els.filter(el => { const r = el.getBoundingClientRect(); if (!r.height || r.top > innerHeight * .85) return true; el.classList.add('in'); ro.unobserve(el); return false; }); };
+  const ro = new ResizeObserver(check);
+  els.forEach(el => ro.observe(el));
+  addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); addEventListener('load', check);
+  els.forEach(el => el.querySelectorAll('img').forEach(i => i.addEventListener('load', check))); check();
 })();
 
 /* видео: по клику вместо постера грузится плеер со звуком */

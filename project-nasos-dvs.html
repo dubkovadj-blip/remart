@@ -1242,6 +1242,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 .pa .back{display:inline-block;margin-top:clamp(56px,5.4vw,88px);font-size:var(--fs-l);font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:2px}
 @media (max-width:1000px){.pa h1{grid-column:1/-1;position:static;font-size:clamp(26px,5.2vw,44px)}.pa .c{grid-column:1/-1;margin-top:clamp(28px,5vw,44px)}}
 @media (max-width:680px){.pa br.d{display:none}.pa .ph2{grid-template-columns:1fr}.pa h1{font-size:min(30px,7.7vw)}.pa h1.sm{font-size:min(26px,6.6vw)}}
+.rvl{overflow:hidden}
 </style>
 </head>
 <body>
@@ -1277,12 +1278,12 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
     <h1 class="sm"><span>Изготовление</span> <span>крепления масляного</span> <span>насоса ДВС</span></h1>
     <div class="c">
       <p class="ld">Пример изготовления единичного изделия по&nbsp;чертежам заказчика.</p>
-      <div class="im"><img src="img/proj/nasos-dvs-16.jpg" alt="Готовые крепления масляного насоса"></div>
+      <div class="im rvl"><img src="img/proj/nasos-dvs-16.jpg" alt="Готовые крепления масляного насоса"></div>
       <div class="b"><h2>Исходные данные</h2><p>Материал заготовки: алюминий&nbsp;АМг6.</p></div>
       <div class="b"><h2>Решение</h2><p>В&nbsp;соответствии с&nbsp;чертежом и&nbsp;3D‑моделью, предоставленными заказчиком, специалистами компании подготовлены технологические карты и&nbsp;проведена отладка процесса высокоточной механической обработки.</p></div>
-      <div class="im"><img src="img/proj/nasos-dvs-08.jpg" alt="Обработка детали на станке" loading="lazy"></div>
+      <div class="im rvl"><img src="img/proj/nasos-dvs-08.jpg" alt="Обработка детали на станке" loading="lazy"></div>
       <div class="b"><h2>Результат</h2><p>Заказ выполнен за&nbsp;1&nbsp;рабочий день от&nbsp;даты предоставления материала заказчиком.</p></div>
-      <div class="b"><h2>Фотографии</h2><div class="ph2" style="margin-top:24px"><img src="img/proj/nasos-dvs-02.jpg" alt="Заготовка на станке" loading="lazy"><img src="img/proj/nasos-dvs-06.jpg" alt="Черновая обработка" loading="lazy"><img src="img/proj/nasos-dvs-10.jpg" alt="Обработка обратной стороны" loading="lazy"><img src="img/proj/nasos-dvs-12.jpg" alt="Деталь после фрезерования" loading="lazy"></div></div>
+      <div class="b"><h2>Фотографии</h2><div class="ph2" style="margin-top:24px"><div class="rvl" style="--d:0.00s"><img src="img/proj/nasos-dvs-02.jpg" alt="Заготовка на станке" loading="lazy"></div><div class="rvl" style="--d:0.14s"><img src="img/proj/nasos-dvs-06.jpg" alt="Черновая обработка" loading="lazy"></div><div class="rvl" style="--d:0.00s"><img src="img/proj/nasos-dvs-10.jpg" alt="Обработка обратной стороны" loading="lazy"></div><div class="rvl" style="--d:0.14s"><img src="img/proj/nasos-dvs-12.jpg" alt="Деталь после фрезерования" loading="lazy"></div></div></div>
       <div class="im" style="margin-top:clamp(10px,1vw,16px)"><img src="img/proj/nasos-dvs-14.jpg" alt="Готовое крепление" loading="lazy"></div>
       <a class="back" href="projects.html">← Все проекты</a>
     </div>
@@ -1407,10 +1408,13 @@ $$('video').forEach(v => vio.observe(v));
 
 /* раскрытие фото шторкой: класс .in при входе в экран */
 (() => {
-  const els = document.querySelectorAll('.rvl'); if (!els.length) return;
-  // клип-путь закрытого фото даёт нулевую видимость, поэтому смотрим на вход в нижние 85% экрана
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -15% 0px' });
-  els.forEach(el => io.observe(el));
+  let els = [...document.querySelectorAll('.rvl')]; if (!els.length) return;
+  // раскрываем, когда верх фото поднялся в нижние 85% экрана; фото, которые ещё не загрузились, ждут своей высоты
+  const check = () => { els = els.filter(el => { const r = el.getBoundingClientRect(); if (!r.height || r.top > innerHeight * .85) return true; el.classList.add('in'); ro.unobserve(el); return false; }); };
+  const ro = new ResizeObserver(check);
+  els.forEach(el => ro.observe(el));
+  addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); addEventListener('load', check);
+  els.forEach(el => el.querySelectorAll('img').forEach(i => i.addEventListener('load', check))); check();
 })();
 
 /* видео: по клику вместо постера грузится плеер со звуком */
