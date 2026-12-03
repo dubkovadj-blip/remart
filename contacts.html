@@ -1258,6 +1258,9 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 .rqd dd span{font-size:16px;line-height:1.4;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 @media (max-width:700px){.rqd .hd{padding:14px 20px}.rqd .bd{padding:0 20px 12px}.rqd .hd h2{font-size:22px}.rqd .rq{grid-template-columns:1fr;row-gap:2px;padding:10px 0}.rqd dt{font-size:13px}}
 
+/* наложение блоков, как на главной: блок с классом hold останавливается, следующий наезжает сверху (03.12) */
+html.ovl body>section,html.ovl body>footer{position:relative;z-index:var(--z,2)}
+html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
 </style>
 </head>
 <body>
@@ -1294,7 +1297,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 </section>
 
 <!-- 02. ТЕЛЕФОН, ПОЧТА, АДРЕС И КАРТА -->
-<section class="sec dk cin" id="map">
+<section class="sec dk cin hold" id="map">
   <div class="r">
     <div><span class="lbl">Телефон</span><a class="v big" href="tel:+73912147676">+7 (391) 214-76-76</a></div>
     <div><span class="lbl">Почта</span><a class="v" href="mailto:aas@24remart.ru">aas@24remart.ru</a></div>
@@ -1468,6 +1471,15 @@ document.querySelectorAll('.vid').forEach(b => b.addEventListener('click', () =>
   d.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
 })();
 
+/* наложение блоков: только на больших экранах и без режима «меньше движения» */
+(() => {
+  const hs = [...document.querySelectorAll('body>.hold')]; if (!hs.length) return;
+  const mq = matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)');
+  [...document.querySelectorAll('body>section,body>footer')].forEach((b, i) => b.style.setProperty('--z', i + 2));
+  const set = () => { document.documentElement.classList.toggle('ovl', mq.matches); hs.forEach(b => b.style.setProperty('--st', Math.min(0, innerHeight - b.offsetHeight) + 'px')); };
+  mq.addEventListener('change', set); addEventListener('resize', set); addEventListener('load', set);
+  const ro = new ResizeObserver(set); hs.forEach(b => ro.observe(b)); set();
+})();
 </script>
 
 </body>

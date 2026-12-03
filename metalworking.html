@@ -1140,6 +1140,9 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 
 /* 30.11 адаптив: пункты «Что изготавливаем» плотнее на планшете и телефоне */
 @media (max-width:1000px){.pr .step{padding-bottom:clamp(48px,7vh,72px)}}
+/* наложение блоков, как на главной: блок с классом hold останавливается, следующий наезжает сверху (03.12) */
+html.ovl body>section,html.ovl body>footer{position:relative;z-index:var(--z,2)}
+html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
 </style>
 </head>
 <body>
@@ -1171,11 +1174,11 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 </div>
 
 <!-- 01. ПЕРВЫЙ ЭКРАН: сгенерированное фото фрезы (Figma AI, 30.11) -->
-<section class="ph dk mwh plf" id="top">
+<section class="ph dk mwh plf hold" id="top">
   <img class="poster" src="img/hero-dirs/metalworking-hero.jpg" alt="Концевая фреза обрабатывает алюминиевую заготовку">
   <div class="in">
     <div class="row">
-      <div><span class="lbl">Металлообработка</span><h1><span>Высокоточная обработка</span> <span>металла</span></h1></div>
+      <div><h1><span>Высокоточная обработка</span> <span>металла</span></h1></div>
       <div class="side"><p>Полный комплекс услуг по&nbsp;обработке металла на&nbsp;станках с&nbsp;ЧПУ: от&nbsp;единичных изделий до&nbsp;мелкосерийного производства.</p></div>
     </div>
     <div class="facts">
@@ -1187,7 +1190,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 </section>
 
 <!-- 02. О НАПРАВЛЕНИИ: текст и фото деталей -->
-<section class="sec mwd" id="about-dir">
+<section class="sec mwd hold" id="about-dir">
   <div class="dg">
     <div class="tx">
       <span class="lbl a">О&nbsp;направлении</span>
@@ -1213,7 +1216,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 </section>
 
 <!-- 04. АУТСОРСИНГ: вариант 07 из mw-outsourcing10 — фото цеха на фоне, три выгоды стеклянными плашками -->
-<section class="sec dk mwo" id="outsourcing">
+<section class="sec dk mwo hold" id="outsourcing">
   <img class="bgimg" src="img/own/outsourcing-macro.jpg" alt="" loading="lazy">
   <div class="osh" aria-hidden="true"></div>
   <div class="top">
@@ -1270,11 +1273,6 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
     <a class="pcd rvl" style="--d:0.28s" href="project-zakhvat.html"><img src="img/projects/metal-zakhvat-diskov.jpg" alt="" loading="lazy"><div class="pct"><h3>Механический захват для&nbsp;литых алюминиевых дисков</h3><span class="pl">Подробнее</span></div></a>
   </div>
   <div class="pmore"><a class="btn" href="projects.html">Все проекты <span>→</span></a></div>
-</section>
-
-<!-- 07. ЛЕНТА ФОТО: бесконечная лента, как на главной, без подписей; фото со старой страницы металлообработки без логотипа Estrel (30.11) -->
-<section class="cfg dk" id="gallery" aria-label="Детали из цеха">
-  <div class="rb"><div class="rb-t"><figure><div class="im" style="aspect-ratio:1600/1201"><img src="img/mw-gallery/g01.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g13.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g07.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1201"><img src="img/mw-gallery/g21.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g25.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g02.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g33.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:790/1400"><img src="img/mw-gallery/g09.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g29.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/921"><img src="img/mw-gallery/g40.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1402/1400"><img src="img/mw-gallery/g32.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1050/1400"><img src="img/mw-gallery/g36.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1360"><img src="img/mw-gallery/g35.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1201"><img src="img/mw-gallery/g41.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1094"><img src="img/mw-gallery/g34.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g38.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1600/1201"><img src="img/mw-gallery/g42.jpg" alt="" loading="lazy"></div></figure><figure><div class="im" style="aspect-ratio:1050/1400"><img src="img/mw-gallery/g37.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1201"><img src="img/mw-gallery/g01.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g13.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g07.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1201"><img src="img/mw-gallery/g21.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g25.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g02.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g33.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:790/1400"><img src="img/mw-gallery/g09.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g29.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/921"><img src="img/mw-gallery/g40.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1402/1400"><img src="img/mw-gallery/g32.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1050/1400"><img src="img/mw-gallery/g36.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1360"><img src="img/mw-gallery/g35.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1201"><img src="img/mw-gallery/g41.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1094"><img src="img/mw-gallery/g34.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1200"><img src="img/mw-gallery/g38.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1600/1201"><img src="img/mw-gallery/g42.jpg" alt="" loading="lazy"></div></figure><figure aria-hidden="true"><div class="im" style="aspect-ratio:1050/1400"><img src="img/mw-gallery/g37.jpg" alt="" loading="lazy"></div></figure></div></div>
 </section>
 
 <section class="ct dk" id="contact">
@@ -1402,6 +1400,15 @@ $$('video').forEach(v => vio.observe(v));
   els.forEach(el => ro.observe(el));
   addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); addEventListener('load', check);
   els.forEach(el => el.querySelectorAll('img').forEach(i => i.addEventListener('load', check))); check();
+})();
+/* наложение блоков: только на больших экранах и без режима «меньше движения» */
+(() => {
+  const hs = [...document.querySelectorAll('body>.hold')]; if (!hs.length) return;
+  const mq = matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)');
+  [...document.querySelectorAll('body>section,body>footer')].forEach((b, i) => b.style.setProperty('--z', i + 2));
+  const set = () => { document.documentElement.classList.toggle('ovl', mq.matches); hs.forEach(b => b.style.setProperty('--st', Math.min(0, innerHeight - b.offsetHeight) + 'px')); };
+  mq.addEventListener('change', set); addEventListener('resize', set); addEventListener('load', set);
+  const ro = new ResizeObserver(set); hs.forEach(b => ro.observe(b)); set();
 })();
 </script>
 

@@ -1139,6 +1139,9 @@ html #density.ind .lnk{color:#fff;white-space:nowrap;justify-self:start;align-se
 @media (max-width:900px){.cyc{min-height:180px;gap:28px}}
 @media (max-width:600px){.t2 .tph,.t3 .tph{aspect-ratio:1/1;min-height:0}.t2 .tph img,.t3 .tph img{scale:1}}
 @media (max-width:560px){.cyc{min-height:0;gap:36px}}
+/* наложение блоков, как на главной: блок с классом hold останавливается, следующий наезжает сверху (03.12) */
+html.ovl body>section,html.ovl body>footer{position:relative;z-index:var(--z,2)}
+html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
 </style>
 </head>
 <body>
@@ -1172,7 +1175,7 @@ html #density.ind .lnk{color:#fff;white-space:nowrap;justify-self:start;align-se
 <!-- 01. ПЕРВЫЙ ЭКРАН: слайдер четырёх направлений, телефон и кнопка звонка в шапке -->
 
 <!-- 01. ПЕРВЫЙ ЭКРАН СТРАНИЦЫ -->
-<section class="ph dk plf" id="top">
+<section class="ph dk plf hold" id="top">
   <img class="poster" src="img/hero-dirs/refractory-page-hero.jpg" alt="Огнеупорный кросфидер для разливочного стола">
   <div class="in">
     <div class="row">
@@ -1210,7 +1213,7 @@ html #density.ind .lnk{color:#fff;white-space:nowrap;justify-self:start;align-se
 </section>
 
 <!-- 03. ИЗДЕЛИЯ -->
-<section class="sec" id="products">
+<section class="sec hold" id="products">
   <div class="shead">
     <div><span class="lbl a">Каталог</span><h2 class="h2 rv">Изделия для&nbsp;литья алюминия</h2><p class="ld">Изготавливаем огнеупорную керамику<br>любой&nbsp;сложности для&nbsp;цветной металлургии.</p></div>
   </div>
@@ -1371,6 +1374,15 @@ document.querySelectorAll('.ci').forEach(c => {
 })();
 const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()));
 $$('video').forEach(v => vio.observe(v));
+})();
+/* наложение блоков: только на больших экранах и без режима «меньше движения» */
+(() => {
+  const hs = [...document.querySelectorAll('body>.hold')]; if (!hs.length) return;
+  const mq = matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)');
+  [...document.querySelectorAll('body>section,body>footer')].forEach((b, i) => b.style.setProperty('--z', i + 2));
+  const set = () => { document.documentElement.classList.toggle('ovl', mq.matches); hs.forEach(b => b.style.setProperty('--st', Math.min(0, innerHeight - b.offsetHeight) + 'px')); };
+  mq.addEventListener('change', set); addEventListener('resize', set); addEventListener('load', set);
+  const ro = new ResizeObserver(set); hs.forEach(b => ro.observe(b)); set();
 })();
 </script>
 

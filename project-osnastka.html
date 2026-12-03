@@ -1158,7 +1158,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 @media (max-width:560px){.egs .bn{grid-template-columns:1fr;grid-auto-rows:auto}.egs .bc{min-height:0;gap:20px}.egs .bbig{min-height:360px}}
 
 /* детали + видео */
-.egp .g,.egi .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px);align-items:center}
+.egp .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px);align-items:end}
 .egp .tx{grid-column:1/6}
 .egp .tx .h2{margin-top:22px;max-width:16ch}
 .egp .tx .ld{margin-top:22px;max-width:40ch;color:rgba(255,255,255,.78)}
@@ -1166,23 +1166,10 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 .egp .pr3 li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:20px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.16)}
 .egp .pr3 b{font-size:var(--fs-b);font-weight:500}
 .egp .pr3 span{font-size:var(--fs-b);line-height:1.45;color:rgba(255,255,255,.7)}
-.egp .vw{grid-column:7/13}
-@media (max-width:900px){.egp .tx,.egp .vw{grid-column:1/-1}.egp .vw{margin-top:40px}}
-
-/* видео-карточка: постер, лаймовая кнопка, подпись; по клику грузится плеер */
-.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;overflow:hidden;background:#0c0d0e;cursor:pointer;color:#fff;text-align:left}
-.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.vid .vsh{position:absolute;inset:0;background:rgba(12,13,14,.12)}
-.vid .vpl{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:clamp(64px,6vw,88px);height:clamp(64px,6vw,88px);translate:-50% -50%;background:var(--acc);color:#121416;transition:scale .4s cubic-bezier(.2,.7,.2,1)}
-.vid .vpl svg{width:42%;height:42%;margin-left:6%}
-.vcap{display:flex;align-items:baseline;gap:16px;padding:16px 0 0;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:16px}
-.vcap .vk{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
-.vcap .vt{font-size:var(--fs-3);font-weight:500;letter-spacing:-.015em}
-.vcap .vd{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.6)}
-.vid:hover img{transform:scale(1.04)}.vid:hover .vpl{scale:1.08}
-.vid.on{cursor:default}.vid.on>*:not(video){display:none}
-.vid video{position:absolute;inset:0;width:100%;height:100%;background:#000}
-@media (max-width:560px){.vcap{flex-wrap:wrap;gap:4px 12px}.vcap .vt{font-size:17px}}
+.egp,.egi{padding-bottom:0}
+.egp .g .pr3{grid-column:7/13;margin-top:0}
+@media (max-width:900px){.egp .tx,.egp .g .pr3{grid-column:1/-1}.egp .g .pr3{margin-top:36px}}
+@media (max-width:560px){.egp .pr3 li{grid-template-columns:1fr;row-gap:6px}}
 
 /* аудит: четыре шага, лаймовая линия прорисовывается при появлении */
 .ega .ast{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px);margin:clamp(40px,4vw,64px) 0 0;padding:28px 0 0}
@@ -1210,14 +1197,16 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 @media (max-width:900px){.ega .ast{grid-template-columns:1fr 1fr;row-gap:36px}.ega .ast::before,.ega .ast::after{display:none}.ega .ast li::before{display:none}.ega .ab-an,.ega .ab-res{grid-column:1/-1}.ega .ab-res{margin-top:16px}}
 @media (max-width:560px){.ega .ast{grid-template-columns:1fr}}
 
-/* импортозамещение: большое видео слева, случаи справа */
-.egi .g{margin-top:clamp(40px,4vw,64px);align-items:start}
-.egi .vw{grid-column:1/8}
-.egi .ecs{grid-column:8/13}.egi .ecs .lbl{display:block}
-.egi .ecs ul{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
-.egi .ecs li{display:grid;grid-template-columns:40px 1fr;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:var(--fs-b);line-height:1.45}
-.egi .ecs li b{font-size:13px;font-weight:500;color:var(--acc)}
-@media (max-width:900px){.egi .vw,.egi .ecs{grid-column:1/-1}.egi .ecs{margin-top:32px}}
+/* импортозамещение: случаи списком, ниже видео на весь экран */
+.egi .ecs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px)}
+.egi .ecs .lbl{grid-column:1/7}
+.egi .ecs ul{grid-column:7/13;list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
+.egi .ecs li{display:grid;grid-template-columns:48px 1fr;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:var(--fs-b);line-height:1.45}
+.egi .ecs li b{font-size:13px;font-weight:500;line-height:1.9;color:var(--acc)}
+@media (max-width:900px){.egi .ecs .lbl,.egi .ecs ul{grid-column:1/-1}.egi .ecs ul{margin-top:18px}}
+/* наложение блоков, как на главной: блок с классом hold останавливается, следующий наезжает сверху (03.12) */
+html.ovl body>section,html.ovl body>footer{position:relative;z-index:var(--z,2)}
+html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
 
 /* 03.12: страница проекта, заголовок закреплён слева */
 .pa{padding-top:calc(var(--hh) + clamp(56px,9vh,104px))}
@@ -1273,7 +1262,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
   <a class="btn" href="tel:+73912147676">Позвонить</a>
 </div>
 
-<section class="sec pa nostk" id="top">
+<section class="sec pa hold" id="top">
   <div class="g">
     <h1 class="sm"><span>Высокотехнологичная</span> <span>оснастка для&nbsp;робота‑</span> <span>манипулятора</span></h1>
     <div class="c">
@@ -1415,16 +1404,18 @@ $$('video').forEach(v => vio.observe(v));
   els.forEach(el => el.querySelectorAll('img').forEach(i => i.addEventListener('load', check))); check();
 })();
 
-/* видео: по клику вместо постера грузится плеер со звуком */
-document.querySelectorAll('.vid').forEach(b => b.addEventListener('click', () => {
-  if (b.classList.contains('on')) return;
-  const v = document.createElement('video');
-  v.src = b.dataset.src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
-  b.classList.add('on'); b.appendChild(v); v.play().catch(() => {});
-}));
 /* аудит: лаймовая линия шагов при появлении */
 (() => { const el = document.querySelector('.ega .ast'); if (!el) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } }), { threshold: .4 }); io.observe(el); })();
+/* наложение блоков: только на больших экранах и без режима «меньше движения» */
+(() => {
+  const hs = [...document.querySelectorAll('body>.hold')]; if (!hs.length) return;
+  const mq = matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)');
+  [...document.querySelectorAll('body>section,body>footer')].forEach((b, i) => b.style.setProperty('--z', i + 2));
+  const set = () => { document.documentElement.classList.toggle('ovl', mq.matches); hs.forEach(b => b.style.setProperty('--st', Math.min(0, innerHeight - b.offsetHeight) + 'px')); };
+  mq.addEventListener('change', set); addEventListener('resize', set); addEventListener('load', set);
+  const ro = new ResizeObserver(set); hs.forEach(b => ro.observe(b)); set();
+})();
 </script>
 
 </body>
