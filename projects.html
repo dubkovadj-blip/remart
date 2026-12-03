@@ -1223,8 +1223,8 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 /* 03.12: страница «Проекты» */
 /* текст в первом экране стоит по третьей цифре */
 @media (min-width:1001px){.plf .row{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.plf .side p{max-width:38ch}}
-.pw-f{display:flex;flex-wrap:wrap;gap:8px clamp(24px,2.6vw,44px);margin-bottom:clamp(28px,3vw,44px);border-bottom:1px solid var(--line)}
-.pw-f button{position:relative;padding:14px 0 16px;font-size:var(--fs-l);font-weight:500;letter-spacing:-.01em;color:var(--ink3);transition:color .25s}
+.pw-f{display:flex;flex-wrap:wrap;gap:16px clamp(24px,2.6vw,44px);margin-bottom:clamp(28px,3vw,44px);border-bottom:1px solid var(--line)}
+.pw-f button{position:relative;padding:14px 0 8px;font-size:var(--fs-l);font-weight:500;letter-spacing:-.01em;color:var(--ink3);transition:color .25s}
 .pw-f button sup{margin-left:6px;font-size:13px;font-weight:500;letter-spacing:0;line-height:0;font-variant-numeric:tabular-nums}
 .pw-f button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1)}
 .pw-f button:hover,.pw-f .on{color:var(--ink)}
@@ -1239,7 +1239,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 .pw-k{display:block;margin-top:16px;font-size:14px;color:var(--ink3)}
 .pw-c h3{margin-top:8px;font-size:clamp(17px,1.35vw,22px);font-weight:500;line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
 @media (max-width:1000px){.pw-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:680px){.pw-g{grid-template-columns:minmax(0,1fr)}.pw-c h3{font-size:22px}.pw-f{gap:0;border-bottom:0}.pw-f button{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line)}}
+@media (max-width:680px){.pw-g{grid-template-columns:minmax(0,1fr)}.pw-c h3{font-size:22px}.pw-f{gap:0;border-bottom:0}.pw-f button{display:block;width:100%;padding:12px 0 11px;text-align:left;border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -1274,7 +1274,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
   <img class="poster" src="img/housing-close.jpg" alt="Фрезерованный корпус редуктора">
   <div class="in">
     <div class="row">
-      <div><span class="lbl">Портфолио</span><h1><span>Проекты</span></h1></div>
+      <div><h1><span>Проекты</span></h1></div>
       <div class="side"><p>Реализованные проекты по&nbsp;инжинирингу, крановому оборудованию и&nbsp;металлообработке.</p></div>
     </div>
     <div class="facts">
