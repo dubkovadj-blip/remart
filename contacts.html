@@ -1217,12 +1217,12 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 @media (max-width:900px){.egi .vw,.egi .ecs{grid-column:1/-1}.egi .ecs{margin-top:32px}}
 
 /* ===== Контакты (02.12) ===== */
-.sec.cth{background:#fff;display:flex;align-items:flex-end;min-height:clamp(320px,46svh,460px);padding-top:calc(var(--hh) + 64px);padding-bottom:clamp(40px,4.4vw,72px)}
+.sec.cth{display:flex;align-items:flex-end;min-height:clamp(320px,46svh,460px);padding-top:calc(var(--hh) + 64px);padding-bottom:clamp(40px,4.4vw,72px)}
 .cth h1{font-size:var(--fs-d);line-height:1.06;letter-spacing:-.025em;text-transform:uppercase}
 
 .sec.cin{padding-top:clamp(48px,5vw,80px)}
 .cin .r{display:grid;grid-template-columns:37.7fr 30.5fr 31.8fr;align-items:start}
-.cin .lbl{display:block;color:var(--ink3)}
+.cin .lbl{display:block;color:rgba(255,255,255,.6)!important}
 .cin .v{display:block;margin-top:clamp(18px,1.8vw,28px);line-height:1.3;letter-spacing:-.015em;font-size:var(--fs-3)}
 .cin .v.big{font-size:clamp(30px,2.75vw,48px);font-weight:500;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
 .cin a.v{width:max-content;max-width:100%}
@@ -1234,26 +1234,26 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 @media (max-width:700px){.cin .r{grid-template-columns:1fr;row-gap:32px}.cin .mp{height:440px}}
 
 .creq .rw{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
-.creq .ld{margin-top:16px;max-width:44ch;color:var(--ink2)}
+.creq .ld{margin-top:16px;max-width:44ch}
 .creq .btn{flex:none}
 @media (max-width:700px){.creq .rw{flex-direction:column;align-items:stretch}}
-.rqd{position:fixed;inset:0;margin:auto;width:min(1120px,calc(100% - 32px));max-width:none;max-height:min(880px,calc(100dvh - 32px));padding:0;border:0;background:#fff;color:var(--ink);overflow:hidden;font-family:inherit}
+.rqd{position:fixed;inset:0;margin:auto;width:min(1120px,calc(100% - 32px));max-width:none;max-height:min(880px,calc(100dvh - 32px));padding:0;border:0;background:#1C1F22;color:#fff;overflow:hidden;font-family:inherit}
 .rqd[open]{display:flex;flex-direction:column;animation:rqd .35s var(--out)}
-.rqd::backdrop{background:rgba(18,20,22,.72);animation:rqb .3s}
+.rqd::backdrop{background:rgba(0,0,0,.72);animation:rqb .3s}
 @keyframes rqd{from{opacity:0;transform:translateY(24px)}}
 @keyframes rqb{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.rqd[open],.rqd::backdrop{animation:none}}
 .rqd .hd{flex:none;display:flex;align-items:center;justify-content:space-between;padding:20px 32px}
-.rqd .hd{border-bottom:1px solid var(--ink)}
+.rqd .hd{border-bottom:1px solid rgba(255,255,255,.4)}
 .rqd .hd h2{font-size:26px;font-weight:500;line-height:1.1;letter-spacing:-.025em;text-transform:uppercase}
 .rqd .x{position:relative;width:44px;height:44px;margin-right:-12px;border:0;background:none;cursor:pointer}
-.rqd .x::before,.rqd .x::after{content:"";position:absolute;left:11px;top:21px;width:22px;height:2px;background:var(--ink);rotate:45deg}
+.rqd .x::before,.rqd .x::after{content:"";position:absolute;left:11px;top:21px;width:22px;height:2px;background:#fff;rotate:45deg}
 .rqd .x::after{rotate:-45deg}
 .rqd .bd{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 32px 20px}
 .rqd .rqs{margin:0}
-.rqd .rq{display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:24px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.rqd .rq{display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:24px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.14)}
 .rqd .rq:last-child{border-bottom:0}
-.rqd dt{font-size:14px;line-height:1.4;color:var(--ink2)}
+.rqd dt{font-size:14px;line-height:1.4;color:rgba(255,255,255,.6)}
 .rqd dd{margin:0}
 .rqd dd span{font-size:16px;line-height:1.4;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 @media (max-width:700px){.rqd .hd{padding:14px 20px}.rqd .bd{padding:0 20px 12px}.rqd .hd h2{font-size:22px}.rqd .rq{grid-template-columns:1fr;row-gap:2px;padding:10px 0}.rqd dt{font-size:13px}}
@@ -1289,12 +1289,12 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 </div>
 
 <!-- 01. ЗАГОЛОВОК: светлый, короткий -->
-<section class="sec cth" id="top">
+<section class="sec dk cth" id="top">
   <h1>Контакты</h1>
 </section>
 
 <!-- 02. ТЕЛЕФОН, ПОЧТА, АДРЕС И КАРТА -->
-<section class="sec cin" id="map">
+<section class="sec dk cin" id="map">
   <div class="r">
     <div><span class="lbl">Телефон</span><a class="v big" href="tel:+73912147676">+7 (391) 214-76-76</a></div>
     <div><span class="lbl">Почта</span><a class="v" href="mailto:aas@24remart.ru">aas@24remart.ru</a></div>
@@ -1306,7 +1306,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 </section>
 
 <!-- 03. РЕКВИЗИТЫ: строка с кнопкой, сами реквизиты в окне -->
-<section class="sec creq" id="requisites">
+<section class="sec dk creq" id="requisites">
   <div class="rw">
     <div><h2 class="h2">Реквизиты</h2><p class="ld">Юридические и&nbsp;банковские реквизиты ООО&nbsp;«РЕМАРТ»</p></div>
     <button class="btn" type="button" id="rqOpen" aria-haspopup="dialog">Показать реквизиты <span>→</span></button>
@@ -1341,7 +1341,8 @@ function onScroll() {
   const y = hdr.getBoundingClientRect().top + hdr.offsetHeight / 2;
   let under = hdrBlocks[0];
   hdrBlocks.forEach(b => { const r = b.getBoundingClientRect(); if (r.top <= y && r.bottom > y) under = b; });
-  const solid = !under.classList.contains('dk');
+  const mpr = document.querySelector('.cin .mp').getBoundingClientRect();
+  const solid = !under.classList.contains('dk') || (mpr.top <= y && mpr.bottom > y); // над белой картой шапка светлая
   hdr.classList.toggle('solid', solid);
   hdr.classList.toggle('glass', under !== hdrBlocks[0]);
   logo.src = solid ? 'img/logo.svg' : 'img/logo-white.svg';
