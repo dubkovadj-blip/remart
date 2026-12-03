@@ -1143,17 +1143,16 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 
 /* ===== Инжиниринг (02.12): своя механика блоков ===== */
 /* услуги: сетка 3×3 из тонких линий, заливка лаймом снизу при наведении */
+.egs .shead .ld{max-width:30ch;text-wrap:balance}
 .egs .bn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:clamp(10px,1vw,16px);margin-top:clamp(40px,4vw,64px)}
-.egs .bc{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(20px,1.8vw,28px);background:#fff;transition:background .35s}
-.egs .bc:hover{background:#EAEBE8}
+.egs .bc{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(20px,1.8vw,28px);background:#fff}
 .egs .bc b{font-size:var(--fs-s);font-weight:500;letter-spacing:.04em;color:#8A8D89;font-variant-numeric:tabular-nums}
 .egs .bc h3{font-size:var(--fs-3);font-weight:500;line-height:1.2;letter-spacing:-.015em;max-width:22ch}
 .egs .bbig{grid-column:1/3;grid-row:1/3;position:relative;overflow:hidden;color:#fff;background:#121416;padding:0}
-.egs .bbig:hover{background:#121416}
 .egs .bbig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;filter:saturate(.6) brightness(.62)}
 .egs .bbig::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,20,22,.94),rgba(18,20,22,.62) 50%,rgba(18,20,22,0) 92%)}
 .egs .bbig .cap{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(22px,2.2vw,34px)}
-.egs .bbig .cap b{color:var(--acc)}
+.egs .bbig .cap b{color:#fff}
 .egs .bbig .cap h3{margin-top:12px;font-size:clamp(26px,2.4vw,40px);letter-spacing:-.03em;max-width:16ch}
 @media (max-width:900px){.egs .bn{grid-template-columns:1fr 1fr}.egs .bbig{grid-column:1/-1;grid-row:auto;min-height:420px}}
 @media (max-width:560px){.egs .bn{grid-template-columns:1fr;grid-auto-rows:auto}.egs .bc{min-height:0;gap:20px}.egs .bbig{min-height:360px}}
@@ -1294,15 +1293,15 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
     <button type="button" data-f="met" aria-pressed="false">Металлообработка<sup>7</sup></button>
   </div>
   <div class="pw-g" id="pwG">
-    <div class="pw-c" data-d="eng"><div class="pw-im"><img src="img/projects/eng-bystrinskoe-2.jpg" alt="" loading="lazy"></div><span class="pw-k">Промышленный инжиниринг</span><h3>Реверс‑инжиниринг и&nbsp;подготовка КД для&nbsp;ГРК «Быстринское»</h3></div>
-    <a class="pw-c" data-d="eng" href="index.html#projects"><div class="pw-im"><img src="img/projects/metal-korpus-reduktora.jpg" alt="" loading="lazy"></div><span class="pw-k">Промышленный инжиниринг</span><h3>Корпус редуктора для&nbsp;лодочного мотора</h3></a>
+    <a class="pw-c" data-d="eng" href="project-bystrinskoe.html"><div class="pw-im"><img src="img/projects/eng-bystrinskoe-2.jpg" alt="" loading="lazy"></div><span class="pw-k">Промышленный инжиниринг</span><h3>Реверс‑инжиниринг и&nbsp;подготовка КД для&nbsp;ГРК «Быстринское»</h3></a>
+    <a class="pw-c" data-d="eng" href="project.html"><div class="pw-im"><img src="img/projects/metal-korpus-reduktora.jpg" alt="" loading="lazy"></div><span class="pw-k">Промышленный инжиниринг</span><h3>Корпус редуктора для&nbsp;лодочного мотора</h3></a>
     <div class="pw-c" data-d="eng"><div class="pw-im"><img src="img/projects/eng-zakhvat-diskov.jpg" alt="" loading="lazy"></div><span class="pw-k">Промышленный инжиниринг</span><h3>Механический захват для&nbsp;литых алюминиевых дисков</h3></div>
     <div class="pw-c" data-d="met"><div class="pw-im"><img src="img/projects/metal-osnastka.jpg" alt="" loading="lazy"></div><span class="pw-k">Металлообработка</span><h3>Высокотехнологичная оснастка для&nbsp;робота‑манипулятора</h3></div>
     <div class="pw-c" data-d="eng"><div class="pw-im"><img src="img/projects/eng-konvejer.jpg" alt="" loading="lazy"></div><span class="pw-k">Промышленный инжиниринг</span><h3>Конвейер транспортировки листового металла</h3></div>
     <div class="pw-c" data-d="eng"><div class="pw-im"><img src="img/projects/eng-kuznechnaya-pech.jpg" alt="" loading="lazy"></div><span class="pw-k">Промышленный инжиниринг</span><h3>Реверс‑инжиниринг кузнечной печи</h3></div>
     <div class="pw-c" data-d="met"><div class="pw-im"><img src="img/projects/metal-press-forma.jpg" alt="" loading="lazy"></div><span class="pw-k">Металлообработка</span><h3>Формообразующая часть составной пресс‑формы для&nbsp;ТПА</h3></div>
     <a class="pw-c" data-d="crn" href="index.html#cranes"><div class="pw-im"><img src="img/own/kran-krasnoyarsk-2.jpg" alt="" loading="lazy"></div><span class="pw-k">Крановое оборудование</span><h3>Монтаж мостового крана, Красноярск</h3></a>
-    <div class="pw-c" data-d="met"><div class="pw-im"><img src="img/projects/metal-stupica.jpg" alt="" loading="lazy"></div><span class="pw-k">Металлообработка</span><h3>Ступица трёхлопастного пропеллера</h3></div>
+    <a class="pw-c" data-d="met" href="project-stupica.html"><div class="pw-im"><img src="img/projects/metal-stupica.jpg" alt="" loading="lazy"></div><span class="pw-k">Металлообработка</span><h3>Ступица трёхлопастного пропеллера</h3></a>
     <div class="pw-c" data-d="met"><div class="pw-im"><img src="img/projects/metal-elektrod.jpg" alt="" loading="lazy"></div><span class="pw-k">Металлообработка</span><h3>Сварочный электрод для&nbsp;ультразвуковой сварки</h3></div>
     <div class="pw-c" data-d="eng"><div class="pw-im"><img src="img/projects/eng-markirovka.jpg" alt="" loading="lazy"></div><span class="pw-k">Промышленный инжиниринг</span><h3>Линия маркировки дисков</h3></div>
     <div class="pw-c" data-d="eng"><div class="pw-im"><img src="img/projects/eng-pryadilnaya.jpg" alt="" loading="lazy"></div><span class="pw-k">Промышленный инжиниринг</span><h3>Прядильная машина</h3></div>
