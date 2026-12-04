@@ -1245,6 +1245,8 @@ html .btn::before{content:none}
 @media (hover:hover){.btn:hover .btx>s{transform:translateY(-100%)}}
 .btn:focus-visible .btx>s{transform:translateY(-100%)}
 @media (prefers-reduced-motion:reduce){.btn .btx>s{transition:none}}
+/* заголовки блоков загораются по мере прокрутки */
+.fw{white-space:nowrap}.pc .hd h2 span.fw{display:inline;color:inherit}.fl{font-style:normal;transition:opacity .25s linear}
 </style>
 </head>
 <body>
@@ -1423,6 +1425,32 @@ $$('video').forEach(v => vio.observe(v));
   mq.addEventListener('change', set); addEventListener('resize', set); addEventListener('load', set);
   const ro = new ResizeObserver(set); hs.forEach(b => ro.observe(b)); set();
 })();
+/* заголовки блоков загораются по мере прокрутки */
+(() => {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const hs = [...document.querySelectorAll('h2.h2:not([data-a]):not(.big),[data-fill]')]; if (!hs.length) return;
+  const all = hs.map(h => {
+    h.classList.remove('rv'); h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    const tw = document.createTreeWalker(h, 4), ns = []; while (tw.nextNode()) ns.push(tw.currentNode);
+    ns.forEach(n => {
+      const f = document.createDocumentFragment();
+      n.data.split(/([ \t\n\r]+)/).forEach(w => {
+        if (!w) return; if (/^[ \t\n\r]+$/.test(w)) return f.append(' ');
+        const s = document.createElement('span'); s.className = 'fw'; s.setAttribute('aria-hidden', 'true');
+        [...w].forEach(c => { if (c === '\u00a0') return s.append(c); const i = document.createElement('i'); i.className = 'fl'; i.textContent = c; s.append(i); }); f.append(s);
+      }); n.replaceWith(f);
+    });
+    return { h, ch: [...h.querySelectorAll('.fl')], p: -1 };
+  });
+  const paint = () => all.forEach(o => {
+    const t = o.h.getBoundingClientRect().top, end = scrollY + innerHeight > document.documentElement.scrollHeight - 4;
+    const p = end ? 1 : Math.min(1, Math.max(0, (innerHeight * .92 - t) / (innerHeight * .5)));
+    if (Math.abs(p - o.p) < .002) return; o.p = p;
+    o.ch.forEach((c, k) => c.style.opacity = Math.min(1, Math.max(.28, p * (o.ch.length + 4) - k)));
+  });
+  addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); addEventListener('load', paint); paint();
+})();
+
 </script>
 
 </body>
