@@ -935,7 +935,8 @@ html[data-c] .sec.dk .lbl.a{color:#fff}
 .ip .it svg{flex:none;width:clamp(26px,2vw,34px);height:auto;color:#fff}
 .ip .it h3{font-size:var(--fs-3);font-weight:500;line-height:1.12;letter-spacing:-.02em}
 .ip .it p{margin-top:clamp(18px,1.6vw,26px);font-size:var(--fs-b);line-height:1.45;color:rgba(255,255,255,.72);max-width:32ch}
-@media (max-width:900px){.ip .gl{grid-template-columns:1fr}.ip .it+.it{border-left:0;border-top:1px solid rgba(255,255,255,.14)}.ip .bg{object-position:62% 50%}.ip::before{background:linear-gradient(180deg,rgba(18,20,22,.7) 0%,rgba(18,20,22,.45) 60%,rgba(18,20,22,.6) 100%)}}
+@media (max-width:480px){html #products .shead .h2{font-size:7.4vw!important}#products .shead .ld br{display:none}#products .shead .ld{text-wrap:balance}}
+@media (max-width:900px){.ip .gl{grid-template-columns:1fr}.ip .it+.it{border-left:0;border-top:1px solid rgba(255,255,255,.14)}.ip .bg{object-position:62% 50%}.ip{isolation:isolate}.ip .bg{z-index:-1}.ip::before{background:linear-gradient(180deg,rgba(18,20,22,.8) 0%,rgba(18,20,22,.74) 36%,rgba(18,20,22,.2) 60%,rgba(18,20,22,.2) 100%)}.ip .ld{color:rgba(255,255,255,.92)}}
 @media (max-width:800px){.dens{grid-template-columns:1fr;row-gap:16px}}
 
 .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 calc(var(--pad) * -1)}
@@ -1119,7 +1120,7 @@ html #density.ind .acc{display:block;color:rgba(255,255,255,.55);background:none
 html #density.ind .tx{display:grid;grid-template-columns:1fr 1fr auto;column-gap:clamp(16px,1.8vw,28px);align-items:end}
 html #density.ind .tx p{max-width:50ch;font-size:clamp(17px,1.25vw,19px);line-height:1.5;color:rgba(255,255,255,.82)}
 html #density.ind .lnk{color:#fff;white-space:nowrap;justify-self:start;align-self:end}
-@media (max-width:900px){html #density.ind{flex-direction:column;align-items:stretch;justify-content:flex-end}html #density.ind>.lbl{position:relative;top:auto;left:auto;margin:calc(var(--sec) * .85) var(--pad) auto}html #density.ind .in{padding-top:48px}html #density.ind .tx{grid-template-columns:1fr;row-gap:16px}}
+@media (max-width:900px){html #density.ind{flex-direction:column;align-items:stretch;justify-content:flex-end}html #density.ind>.lbl{position:relative;top:auto;left:auto;margin:calc(var(--sec) * .85) var(--pad) auto}html #density.ind .in{padding-top:48px}html #density.ind .tx{grid-template-columns:1fr;row-gap:16px}html #density.ind::after{background:linear-gradient(0deg,rgba(18,20,22,.95) 0%,rgba(18,20,22,.86) 55%,rgba(18,20,22,.35) 82%,rgba(18,20,22,.35) 100%)}html #density.ind .tx p{color:rgba(255,255,255,.92);text-wrap:pretty}}
 
 /* 30.11: факты первого экрана — плашки с уголками, как плашки направлений на главной */
 .plf .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:0;margin-top:clamp(28px,4vh,44px)}
@@ -1180,11 +1181,11 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
   <div class="in">
     <div class="row">
       <div><span class="lbl">Для&nbsp;цветной металлургии</span><h1><span>Огнеупорные материалы</span> <span>для&nbsp;литья алюминия</span></h1></div>
-      <div class="side"><p>Выполняем полный производственный цикл: проектирование, создание моделей и&nbsp;форм, отливка и&nbsp;обжиг.</p></div>
+      <div class="side"><p>Выполняем полный производственный&nbsp;цикл: проектирование, создание моделей и&nbsp;форм, отливка и&nbsp;обжиг.</p></div>
     </div>
     <div class="facts">
-      <div><b>Отрасль</b><span>Цветная металлургия, производство алюминиевых сплавов</span></div>
-      <div><b>Плотность материалов</b><span>1300–1500 и&nbsp;1800–2000&nbsp;кг/м³ под&nbsp;задачу процесса</span></div>
+      <div><b>Отрасль</b><span>Цветная металлургия, производство алюминиевых&nbsp;сплавов</span></div>
+      <div><b>Плотность материалов</b><span>1300–1500 и&nbsp;1800–2000&nbsp;кг/м³ под&nbsp;задачу&nbsp;процесса</span></div>
       <div><b>Заказы</b><span>Изделия любой сложности, образцы на&nbsp;испытание</span></div>
     </div>
   </div>
@@ -1206,7 +1207,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
     <p class="ld">Для&nbsp;каждого вида изделий подбираем материал с&nbsp;оптимальными характеристиками: плотностью, теплопроводностью, устойчивостью к&nbsp;температурному шоку.</p>
   </div>
   <div class="gl">
-    <div class="it"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31a2 2 0 0 1-.21.9L4.72 20.55A1 1 0 0 0 5.62 22h12.76a1 1 0 0 0 .9-1.45l-5.07-10.34a2 2 0 0 1-.21-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg><h3>Химическая стойкость</h3></div><p>Не&nbsp;вступают в&nbsp;химическую реакцию с&nbsp;расплавом алюминия.</p></div>
+    <div class="it"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31a2 2 0 0 1-.21.9L4.72 20.55A1 1 0 0 0 5.62 22h12.76a1 1 0 0 0 .9-1.45l-5.07-10.34a2 2 0 0 1-.21-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg><h3>Химическая стойкость</h3></div><p>Не&nbsp;вступают в&nbsp;химическую реакцию с&nbsp;расплавом&nbsp;алюминия.</p></div>
     <div class="it"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><h3>Термическая стойкость</h3></div><p>Выдерживают расчётное число теплосмен без&nbsp;растрескивания.</p></div>
     <div class="it"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/><path d="M12 9v8"/></svg><h3>Удержание тепла</h3></div><p>Сохраняют температуру расплава для&nbsp;кристаллизации слитка.</p></div>
   </div>
@@ -1215,17 +1216,17 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
 <!-- 03. ИЗДЕЛИЯ -->
 <section class="sec hold" id="products">
   <div class="shead">
-    <div><span class="lbl a">Каталог</span><h2 class="h2 rv">Изделия для&nbsp;литья алюминия</h2><p class="ld">Изготавливаем огнеупорную керамику<br>любой&nbsp;сложности для&nbsp;цветной металлургии.</p></div>
+    <div><span class="lbl a">Каталог</span><h2 class="h2 rv">Изделия для&nbsp;литья&nbsp;алюминия</h2><p class="ld">Изготавливаем огнеупорную керамику <br>любой&nbsp;сложности для&nbsp;цветной&nbsp;металлургии.</p></div>
   </div>
   <div class="cat">
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/krosfider-razlivochnyy-zhelob.jpg" alt="Кросфидер, фото 1" loading="lazy"><img src="img/anilit/krosfider.jpg" alt="Кросфидер, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">01 / 08</span><h3>Кросфидер</h3><p>Разливочный желоб: распределяет расплав для&nbsp;подачи в&nbsp;кристаллизатор</p><dl><div><dt>Плотность, кг/м³</dt><dd>1300–1500</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/zhelob-raspredelitelnyy.jpg" alt="Желоба, фото 1" loading="lazy"><img src="img/anilit/zhelob-povorotnyy-.jpg" alt="Желоба, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">02 / 08</span><h3>Желоба</h3><p>Приёмные, поворотные, распределительные и&nbsp;со&nbsp;скосом</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/slivnye-vtulki2.jpg" alt="Сливные втулки, фото 1" loading="lazy"><img src="img/anilit/slivnye-vtulki.jpg" alt="Сливные втулки, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">03 / 08</span><h3>Сливные втулки</h3><p>По&nbsp;ним расплав проходит через кросфидер к&nbsp;кристаллизатору</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/teplovye-koltsa.jpg" alt="Тепловые кольца, фото 1" loading="lazy"><img src="img/anilit/1738123135231.jpg" alt="Тепловые кольца, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">04 / 08</span><h3>Тепловые кольца</h3><p>Устанавливаются между разливочным столом и&nbsp;кристаллизатором</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/zheloba-lotki-povorotnye.jpg" alt="Желоба (лотки), фото 1" loading="lazy"><img src="img/anilit/zheloba-lotki-pryamye.jpg" alt="Желоба (лотки), фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">05 / 08</span><h3>Желоба (лотки)</h3><p>Поворотные, тройники, прямые, косые и&nbsp;распределительные</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/kamera-degazatsii.jpg" alt="Камеры дегазации, фото 1" loading="lazy"><img src="img/anilit/kamery-degazatsii-.jpg" alt="Камеры дегазации, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">06 / 08</span><h3>Камеры дегазации</h3><p>Для&nbsp;дегазации расплава алюминия</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/filtr-boksy-filtratsionnye-korobki.jpg" alt="Фильтр-боксы, фото 1" loading="lazy"><img src="img/anilit/imag0312.jpg" alt="Фильтр-боксы, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">07 / 08</span><h3>Фильтр-боксы</h3><p>Для&nbsp;установки пенокерамического фильтра расплава</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div><div><dt>Фото</dt><dd>2</dd></div></dl></div></article>
-    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/sterzhni-koltsa-zaslonki-kamni-lyotochnye.jpg" alt="Стержни, кольца" loading="lazy"></div></div><div class="cb"></div></div><div class="cinf"><span class="cnum">08 / 08</span><h3>Стержни, кольца</h3><p>Заслонки, камни лёточные и&nbsp;другие литейные элементы</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div><div><dt>Фото</dt><dd>1</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/krosfider-razlivochnyy-zhelob.jpg" alt="Кросфидер, фото 1" loading="lazy"><img src="img/anilit/krosfider.jpg" alt="Кросфидер, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">01 / 08</span><h3>Кросфидер</h3><p>Разливочный желоб: распределяет расплав для&nbsp;подачи в&nbsp;кристаллизатор</p><dl><div><dt>Плотность, кг/м³</dt><dd>1300–1500</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/zhelob-raspredelitelnyy.jpg" alt="Желоба, фото 1" loading="lazy"><img src="img/anilit/zhelob-povorotnyy-.jpg" alt="Желоба, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">02 / 08</span><h3>Желоба</h3><p>Приёмные, поворотные, распределительные и&nbsp;со&nbsp;скосом</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/slivnye-vtulki2.jpg" alt="Сливные втулки, фото 1" loading="lazy"><img src="img/anilit/slivnye-vtulki.jpg" alt="Сливные втулки, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">03 / 08</span><h3>Сливные втулки</h3><p>По&nbsp;ним расплав проходит через кросфидер к&nbsp;кристаллизатору</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/teplovye-koltsa.jpg" alt="Тепловые кольца, фото 1" loading="lazy"><img src="img/anilit/1738123135231.jpg" alt="Тепловые кольца, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">04 / 08</span><h3>Тепловые кольца</h3><p>Устанавливаются между разливочным столом и&nbsp;кристаллизатором</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/zheloba-lotki-povorotnye.jpg" alt="Желоба (лотки), фото 1" loading="lazy"><img src="img/anilit/zheloba-lotki-pryamye.jpg" alt="Желоба (лотки), фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">05 / 08</span><h3>Желоба (лотки)</h3><p>Поворотные, тройники, прямые, косые и&nbsp;распределительные</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/kamera-degazatsii.jpg" alt="Камеры дегазации, фото 1" loading="lazy"><img src="img/anilit/kamery-degazatsii-.jpg" alt="Камеры дегазации, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">06 / 08</span><h3>Камеры дегазации</h3><p>Для&nbsp;дегазации расплава&nbsp;алюминия</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/filtr-boksy-filtratsionnye-korobki.jpg" alt="Фильтр-боксы, фото 1" loading="lazy"><img src="img/anilit/imag0312.jpg" alt="Фильтр-боксы, фото 2" loading="lazy"></div></div><div class="cb"><i class="on"></i><i></i></div></div><div class="cinf"><span class="cnum">07 / 08</span><h3>Фильтр-боксы</h3><p>Для&nbsp;установки пенокерамического фильтра расплава</p><dl><div><dt>Плотность, кг/м³</dt><dd>1800–2000</dd></div></dl></div></article>
+    <article class="ci"><div class="cg"><div class="cp"><div class="cs"><img src="img/anilit/sterzhni-koltsa-zaslonki-kamni-lyotochnye.jpg" alt="Стержни, кольца" loading="lazy"></div></div><div class="cb"></div></div><div class="cinf"><span class="cnum">08 / 08</span><h3>Стержни, кольца</h3><p>Заслонки, камни лёточные и&nbsp;другие литейные элементы</p><dl><div><dt>Плотность, кг/м³</dt><dd>—</dd></div></dl></div></article>
   </div>
 </section>
 
@@ -1237,7 +1238,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
     <h2 class="h2 rv">Цветная металлургия</h2>
     <div class="tx">
       <p>При&nbsp;выборе комплектующих для&nbsp;линий транспортировки металла необходим подбор материалов в&nbsp;соответствии с&nbsp;задачами технологического процесса.</p>
-      <p>Для&nbsp;одних задач нужна износостойкость, для&nbsp;других&nbsp;— теплопроводность. Основа смесей&nbsp;— высокоглинозёмистый цемент с&nbsp;кальциевыми и&nbsp;кремниевыми наполнителями.</p>
+      <p>Для&nbsp;одних задач нужна износостойкость, для&nbsp;других&nbsp;— теплопроводность. Основа смесей&nbsp;— высокоглинозёмистый цемент с&nbsp;кальциевыми и&nbsp;кремниевыми&nbsp;наполнителями.</p>
       <a class="lnk" href="#contact">Обсудить задачу <span>→</span></a>
     </div>
   </div>
@@ -1247,7 +1248,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
 <section class="sec dk cyb" id="cycle">
   <div class="cybh">
     <h2 class="h2 rv">Полный цикл производства: от&nbsp;проекта до&nbsp;обжига</h2>
-    <p class="ld">Подбираем материалы под&nbsp;требования заказчика и&nbsp;контролируем качество на&nbsp;всех этапах изготовления, вплоть до&nbsp;мониторинга работы изделий у&nbsp;заказчика. Собственное производство многоразовых форм снижает себестоимость изделий.</p>
+    <p class="ld">Подбираем материалы под&nbsp;требования заказчика и&nbsp;контролируем качество на&nbsp;всех этапах изготовления, вплоть до&nbsp;мониторинга работы изделий у&nbsp;заказчика. Собственное производство многоразовых форм снижает себестоимость&nbsp;изделий.</p>
   </div>
   <div class="cybg">
     <article class="cyc"><span class="stq" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><div><h3>Проектирование</h3><p>Этап 01</p></div></article>
@@ -1265,15 +1266,15 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
   <div class="tg">
     <article class="tc t1">
       <div class="tph"><img src="img/hero-dirs/terms-samples.jpg" alt="Образцы огнеупорного материала на&nbsp;стальном поддоне" loading="lazy"></div>
-      <div class="tct"><i data-lucide="flask-conical"></i><h3>Образцы на&nbsp;испытание</h3><p>Поставляем образцы и&nbsp;принимаем заказы любой сложности.</p></div>
+      <div class="tct"><i data-lucide="flask-conical"></i><h3>Образцы на&nbsp;испытание</h3><p>Поставляем образцы и&nbsp;принимаем заказы любой&nbsp;сложности.</p></div>
     </article>
     <article class="tc t2">
-      <div class="tct"><i data-lucide="clock"></i><h3>Гибкие сроки</h3><p>Подбираем условия поставок и&nbsp;корректируем сроки изготовления.</p></div>
+      <div class="tct"><i data-lucide="clock"></i><h3>Гибкие сроки</h3><p>Подбираем условия поставок и&nbsp;корректируем сроки&nbsp;изготовления.</p></div>
       <div class="tph"><img src="img/hero-dirs/terms-shipping.jpg" alt="Огнеупорные кросфидеры на&nbsp;поддоне, подготовленные к&nbsp;отгрузке" loading="lazy"></div>
     </article>
     <article class="tc t3">
       <div class="tph"><img src="img/hero-dirs/terms-quality.jpg" alt="Контроль размеров огнеупорной сливной втулки штангенциркулем" loading="lazy"></div>
-      <div class="tct"><i data-lucide="badge-check"></i><h3>Качество</h3><p>Продукция не&nbsp;уступает по&nbsp;качеству зарубежным аналогам.</p></div>
+      <div class="tct"><i data-lucide="badge-check"></i><h3>Качество</h3><p>Продукция не&nbsp;уступает по&nbsp;качеству зарубежным&nbsp;аналогам.</p></div>
     </article>
   </div>
 </section>
