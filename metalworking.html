@@ -1143,6 +1143,9 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 /* наложение блоков, как на главной: блок с классом hold останавливается, следующий наезжает сверху (03.12) */
 html.ovl body>section,html.ovl body>footer{position:relative;z-index:var(--z,2)}
 html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
+/* 04.12: абзац «О направлении» — четыре ровные строки, на телефоне шесть */
+.mwd .ld4{max-width:none;white-space:nowrap}.mwd .ld4 br.m{display:none}
+@media (max-width:560px){.mwd .ld4 br.d{display:none}.mwd .ld4 br.m{display:inline}}
 </style>
 </head>
 <body>
@@ -1195,7 +1198,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
     <div class="tx">
       <span class="lbl a">О&nbsp;направлении</span>
       <h2 class="h2 rv">Изготовление деталей и&nbsp;узлов</h2>
-      <p class="ld">Работаем по&nbsp;чертежам заказчика<br> или&nbsp;по&nbsp;собственной разработке.<br> Изготавливаем штучные изделия<br> и&nbsp;мелкие серии, участвуем<br> в&nbsp;отдельных этапах полного<br> цикла изготовления изделия.</p>
+      <p class="ld ld4">Работаем по&nbsp;чертежам заказчика<br class="m"> или&nbsp;по&nbsp;собственной<br class="d"> разработке.<br class="m"> Изготавливаем штучные изделия<br class="d"><br class="m"> и&nbsp;мелкие серии, участвуем<br class="m"> в&nbsp;отдельных<br class="d"> этапах полного<br class="m"> цикла изготовления изделия.</p>
       <a class="btn" href="#projects">К&nbsp;проектам <span>→</span></a>
     </div>
     <figure class="dw">
