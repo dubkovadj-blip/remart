@@ -1144,18 +1144,17 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 /* ===== Инжиниринг (02.12): своя механика блоков ===== */
 /* услуги: сетка 3×3 из тонких линий, заливка лаймом снизу при наведении */
 .egs .shead .ld{max-width:30ch;text-wrap:balance}
-.egs .bn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:clamp(10px,1vw,16px);margin-top:clamp(40px,4vw,64px)}
-.egs .bc{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(20px,1.8vw,28px);background:#fff}
-.egs .bc b{font-size:var(--fs-s);font-weight:500;letter-spacing:.04em;color:#8A8D89;font-variant-numeric:tabular-nums}
-.egs .bc h3{font-size:var(--fs-3);font-weight:500;line-height:1.2;letter-spacing:-.015em;max-width:22ch}
-.egs .bbig{grid-column:1/3;grid-row:1/3;position:relative;overflow:hidden;color:#fff;background:#121416;padding:0}
-.egs .bbig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;filter:saturate(.6) brightness(.62)}
-.egs .bbig::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,20,22,.94),rgba(18,20,22,.62) 50%,rgba(18,20,22,0) 92%)}
-.egs .bbig .cap{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(22px,2.2vw,34px)}
-.egs .bbig .cap b{color:#fff}
-.egs .bbig .cap h3{margin-top:12px;font-size:clamp(26px,2.4vw,40px);letter-spacing:-.03em;max-width:16ch}
-@media (max-width:900px){.egs .bn{grid-template-columns:1fr 1fr}.egs .bbig{grid-column:1/-1;grid-row:auto;min-height:420px}}
-@media (max-width:560px){.egs .bn{grid-template-columns:1fr;grid-auto-rows:auto}.egs .bc{min-height:0;gap:20px}.egs .bbig{min-height:360px}}
+.s33{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.c7{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(220px,20vw,320px);padding:clamp(18px,2vw,32px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;cursor:default}
+.c7 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);filter:brightness(.72) saturate(.7);transition:opacity .7s,transform 1.4s var(--out)}
+.c7::before{content:"";position:absolute;z-index:1;inset:0;opacity:0;background:linear-gradient(0deg,rgba(12,13,14,.86),rgba(12,13,14,.3) 62%,rgba(12,13,14,.45));transition:opacity .7s}
+.c7::after{content:"";position:absolute;z-index:2;left:0;top:0;width:12px;height:12px;background:var(--acc);scale:0;transform-origin:0 0;transition:scale .4s var(--out)}
+.c7 b,.c7 h3{position:relative;z-index:2;transition:color .4s}
+.c7 b{font-size:14px;font-weight:500;line-height:1;color:#6E7270;font-variant-numeric:tabular-nums}
+.c7 h3{max-width:24ch;font-size:clamp(17px,1.45vw,24px);font-weight:500;line-height:1.2;letter-spacing:-.018em;text-wrap:balance;color:var(--ink)}
+.c7.on img{opacity:1;transform:none}.c7.on::before{opacity:1}.c7.on::after{scale:1}.c7.on h3,.c7.on b{color:#fff}
+@media (max-width:700px){.s33{grid-template-columns:1fr}.c7{min-height:190px}.c7 h3{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.c7 img,.c7::before,.c7::after{transition:none}}
 
 /* детали + видео */
 .egp .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px);align-items:end}
@@ -1293,17 +1292,17 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
 <!-- 02. УСЛУГИ: бенто, главная услуга большой плиткой с фото, остальные восемь компактными плитками -->
 <section class="sec egs" id="services">
   <div class="shead"><div><span class="lbl a">Услуги</span><h2 class="h2 rv">Услуги промышленного инжиниринга</h2><p class="ld">Решаем производственные задачи заказчика через разработку или модернизацию специализированного технологического оборудования.</p></div></div>
-  <div class="bn">
-    <div class="bc bbig"><img src="img/hands.jpg" alt="Инженер измеряет корпус штангенциркулем" loading="lazy"><div class="cap"><b>01</b><h3>Инжиниринг полного цикла: от&nbsp;идеи до&nbsp;запуска в&nbsp;производство</h3></div></div>
-    <div class="bc"><b>02</b><h3>Разработка конструкторской документации по&nbsp;образцу изделия</h3></div>
-    <div class="bc"><b>03</b><h3>Разработка проектной и&nbsp;технической документации</h3></div>
-    <div class="bc"><b>04</b><h3>Промышленный дизайн, изготовление макетов и&nbsp;прототипов</h3></div>
-    <div class="bc"><b>05</b><h3>Проведение технического аудита</h3></div>
-    <div class="bc"><b>06</b><h3>Разработка рекомендаций по&nbsp;модернизации оборудования</h3></div>
-    <div class="bc"><b>07</b><h3>Моделирование физических процессов и&nbsp;расчёты нагрузок</h3></div>
-    <div class="bc"><b>08</b><h3>Комплексный реверс‑инжиниринг</h3></div>
-    <div class="bc"><b>09</b><h3>Технический консалтинг предприятий</h3></div>
-  </div>
+  <ul class="s33">
+    <li class="c7 on"><img src="img/proj/konvejer-06.jpg" alt="" loading="lazy"><b>01</b><h3>Инжиниринг полного&nbsp;цикла: от&nbsp;идеи до&nbsp;запуска в&nbsp;производство</h3></li>
+    <li class="c7"><img src="img/proj-bystrinskoe/deka.jpg" alt="" loading="lazy"><b>02</b><h3>Разработка конструкторской документации по&nbsp;образцу изделия</h3></li>
+    <li class="c7"><img src="img/proj/pryadilnaya-02.jpg" alt="" loading="lazy"><b>03</b><h3>Разработка проектной и&nbsp;технической документации</h3></li>
+    <li class="c7"><img src="img/proj/korpus-bloka-08.jpg" alt="" loading="lazy"><b>04</b><h3>Промышленный дизайн, изготовление макетов и&nbsp;прототипов</h3></li>
+    <li class="c7"><img src="img/own/korpus-reduktora.jpg" alt="" loading="lazy"><b>05</b><h3>Проведение технического аудита</h3></li>
+    <li class="c7"><img src="img/graded/projects__osnastka.jpg" alt="" loading="lazy"><b>06</b><h3>Разработка рекомендаций по&nbsp;модернизации оборудования</h3></li>
+    <li class="c7"><img src="img/proj/konvejer-04.jpg" alt="" loading="lazy"><b>07</b><h3>Моделирование физических процессов и&nbsp;расчёты нагрузок</h3></li>
+    <li class="c7"><img src="img/proj-bystrinskoe/scan.jpg" alt="" loading="lazy"><b>08</b><h3>Комплексный реверс‑инжиниринг</h3></li>
+    <li class="c7"><img src="img/proj/pech-04.jpg" alt="" loading="lazy" style="object-position:50% 58%"><b>09</b><h3>Технический консалтинг предприятий</h3></li>
+  </ul>
 </section>
 
 <!-- 03. ДЕТАЛИ НА ЗАКАЗ + видео «Корпус редуктора» -->
@@ -1336,8 +1335,8 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
     <div class="obj"><img src="img/own/audit-cell2.jpg" width="1536" height="760" alt="Производственный участок: стеллаж с&nbsp;заготовками, станок с&nbsp;ЧПУ, стол с&nbsp;деталями и&nbsp;место контроля"></div>
     <div class="cards">
       <article class="cd c1"><div class="t"><h3>Критерий</h3><span class="bars" aria-label="1 из 4"><i class="on"></i><i></i><i></i><i></i></span></div><p>Решение задачи по&nbsp;оптимизации технологического процесса заключается в&nbsp;следующем: минимальная себестоимость, максимальная производительность, наибольшая загрузка или одновременно несколько критериев.</p></article>
-      <article class="cd c2"><div class="t"><h3>Аудит существующего технического процесса</h3><span class="bars" aria-label="2 из 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></div><p>Далее после выбора критерия по&nbsp;оптимизации технологического процесса специалисты нашей компании выполняют аудит существующего технического процесса.</p></article>
-      <article class="cd c3"><div class="t"><h3>Узкие места</h3><span class="bars" aria-label="3 из 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><p>Далее, согласно выбранному критерию оптимизации специалисты определяют узкие места технологии и&nbsp;предлагают ряд мер по&nbsp;их&nbsp;устранению.</p></article>
+      <article class="cd c2"><div class="t"><h3>Аудит существующего технического процесса</h3><span class="bars" aria-label="2 из 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></div><p>После выбора критерия по&nbsp;оптимизации технологического процесса специалисты нашей компании выполняют аудит существующего технического процесса.</p></article>
+      <article class="cd c3"><div class="t"><h3>Узкие места</h3><span class="bars" aria-label="3 из 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><p>Согласно выбранному критерию оптимизации специалисты определяют узкие места технологии и&nbsp;предлагают ряд мер по&nbsp;их&nbsp;устранению.</p></article>
       <article class="cd c4"><div class="t"><h3>Меры</h3><span class="bars" aria-label="4 из 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p>Повышение эффективности технологического процесса может достигаться как оптимизацией существующего технологического процесса, так и&nbsp;внедрением высокопроизводительных методов механической обработки, применением альтернативных методов изготовления, оптимизацией технологического оборудования и&nbsp;интеграцией современных технологий.</p></article>
       <article class="cd can"><h3>В&nbsp;процессе аудита наши специалисты анализируют:</h3><ul><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 6h36v36H6z"/><path d="M6 24h14M28 24h14M24 6v10"/><path d="M11 11h8v8h-8zM31 31h6v6h-6zM11 31h12v6H11z"/></svg><span>Оптимально ли&nbsp;выполнена расстановка оборудования</span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 15h38v7H5z"/><path d="M9 22v18l5-5V22M25 22v13l5 5V22"/><path d="M14 15v3M20 15v3M26 15v3M32 15v3M38 15v3"/></svg><span>Работу отдела контроля качества</span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 36a18 18 0 1 1 36 0"/><path d="M24 36 34 24"/><circle cx="24" cy="36" r="2.5"/><path d="M6 36h4M38 36h4M24 18v4M11.3 23.3l2.8 2.8"/></svg><span>Степень загрузки оборудования</span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M10 5h20l8 8v30H10z"/><path d="M30 5v8h8"/><path d="m17 28 5 5 10-11"/></svg><span>Степень соответствия производства текущему технологическому процессу</span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 5h12v14H18z"/><path d="M18 19h12v18l-6 6-6-6z"/><path d="m18 28 12-8M18 36l12-8M22 41l8-5"/></svg><span>Рациональность применяемого оборудования, режущего инструмента, технологической оснастки</span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 8h38v32H5z"/><path d="M5 16h38"/><path d="m14 23-5 5 5 5M34 23l5 5-5 5M27 22l-6 12"/></svg><span>Рациональность написания управляющих программ для&nbsp;станков&nbsp;с&nbsp;ЧПУ</span></li></ul></article>
       <article class="cd c60"><h3>Поэтапная оптимизация</h3><p>Также возможно выполнение поэтапной оптимизации существующей технологии. Поэтапная оптимизация технологических процессов на&nbsp;производстве за&nbsp;определённый период времени приводит к&nbsp;оптимизации всего производства. В&nbsp;нашей практике есть примеры сокращения затрат на&nbsp;60% за&nbsp;счёт внедрения альтернативной технологии.</p></article>
@@ -1540,6 +1539,19 @@ $$('video').forEach(v => vio.observe(v));
   };
   const go = () => { if (!run) { run = true; requestAnimationFrame(tick); } };
   addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); addEventListener('load', go); go();
+})();
+/* услуги: фото по очереди заполняет клетки, при наведении показывается в клетке под курсором; на телефоне в той, что в середине экрана */
+(() => {
+  const g = document.querySelector('.s33'); if (!g) return;
+  const c = [...g.children], calm = matchMedia('(prefers-reduced-motion:reduce)').matches, one = matchMedia('(max-width:700px)');
+  let k = 0, tm = 0, vis = false, hov = false;
+  const show = i => { k = i; c.forEach((e, j) => e.classList.toggle('on', j === i)); };
+  const play = () => { clearTimeout(tm); if (vis && !hov && !calm && !one.matches) tm = setTimeout(() => { show((k + 1) % c.length); play(); }, 3200); };
+  c.forEach((e, i) => e.addEventListener('mouseenter', () => { hov = true; show(i); play(); }));
+  g.addEventListener('mouseleave', () => { hov = false; play(); });
+  new IntersectionObserver(s => { vis = s[0].isIntersecting; play(); }, { threshold: .15 }).observe(g);
+  const mid = new IntersectionObserver(s => s.forEach(x => { if (x.isIntersecting && one.matches) show(c.indexOf(x.target)); }), { rootMargin: '-48% 0px -48% 0px' });
+  c.forEach(e => mid.observe(e));
 })();
 /* наложение блоков: только на больших экранах и без режима «меньше движения» */
 (() => {
