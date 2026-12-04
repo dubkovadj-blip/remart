@@ -1094,6 +1094,8 @@ html .btn::before{content:none}
 @media (min-width:1001px){#top.ph .row{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}#top.ph .side{margin-left:-1px;padding-left:clamp(16px,1.5vw,24px)}}
 
 /* Наша продукция: строки-индекс, фото у курсора */
+#products .shead .h2{grid-column:1/10}
+#why .it svg.ico{stroke-width:1.6}
 #products .pl{border-bottom:1px solid var(--line,rgba(22,24,26,.14))}
 #products .pl-r{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:24px;padding:22px 0;border-top:1px solid var(--line,rgba(22,24,26,.14))}
 #products .pl-n{font-size:13px;letter-spacing:.06em;color:#8A8D8B;font-variant-numeric:tabular-nums}
@@ -1190,7 +1192,7 @@ html .btn::before{content:none}
 
 <section class="sec w" id="products">
   <div class="shead">
-    <div><span class="lbl a">Продукция</span><h2 class="h2 rv">Наша продукция</h2></div>
+    <div><h2 class="h2 rv">Наша продукция</h2></div>
   </div>
   <div class="pl">
     <div class="pl-r" data-img="img/products/podvesnaya.jpg"><span class="pl-n">01</span><span class="pl-t">Кран-балка подвесная</span><img class="pl-th" src="img/products/podvesnaya.jpg" alt="" loading="lazy"><i class="pl-a" aria-hidden="true">→</i></div>
@@ -1226,12 +1228,12 @@ html .btn::before{content:none}
     <h2 class="h2 rv">Почему мы</h2>
   </div>
   <div class="gl g3r">
-    <div class="it"><div class="hd"><i data-lucide="badge-check"></i><h3>Качество</h3></div><p>Сертификация по&nbsp;ГОСТ и&nbsp;международным стандартам</p></div>
-    <div class="it"><div class="hd"><i data-lucide="calendar-days"></i><h3>Сроки</h3></div><p>Производство за&nbsp;5–6 недель, монтаж за&nbsp;10&nbsp;дней</p></div>
-    <div class="it"><div class="hd"><i data-lucide="briefcase"></i><h3>Опыт</h3></div><p>Более 10&nbsp;лет на&nbsp;рынке</p></div>
-    <div class="it"><div class="hd"><i data-lucide="handshake"></i><h3>Гибкость</h3></div><p>Разработка нестандартных решений под&nbsp;ТЗ</p></div>
-    <div class="it"><div class="hd"><i data-lucide="wrench"></i><h3>Сервис</h3></div><p>Гарантийное и&nbsp;постгарантийное обслуживание</p></div>
-    <div class="it"><div class="hd"><i data-lucide="truck"></i><h3>Логистика</h3></div><p>Доставка по&nbsp;РФ и&nbsp;СНГ</p></div>
+    <div class="it"><div class="hd"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M16 25H6V3h16v13"/><path d="M10 8h8M10 12h8M10 16h4"/><circle cx="22" cy="21" r="5"/><path d="M19.8 21.2l1.5 1.5 2.9-3"/><path d="M19 26v5l3-1.8 3 1.8v-5"/></svg><h3>Качество</h3></div><p>Сертификация по&nbsp;ГОСТ и&nbsp;международным стандартам</p></div>
+    <div class="it"><div class="hd"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="16" cy="18" r="10"/><path d="M12.5 3.5h7M16 3.5V8"/><path d="M16 18l4.5-4.5"/><path d="M24.5 8.5l1.8-1.8"/></svg><h3>Сроки</h3></div><p>Производство за&nbsp;5–6 недель, монтаж за&nbsp;10&nbsp;дней</p></div>
+    <div class="it"><div class="hd"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 28h24"/><path d="M7 28v-7h4v7M14 28V14h4v14M21 28V7h4v21"/></svg><h3>Опыт</h3></div><p>Более 10&nbsp;лет на&nbsp;рынке</p></div>
+    <div class="it"><div class="hd"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="4" y="5" width="24" height="22"/><path d="M9 15v-5h14v5h-5v-2.5h-4V15z"/><path d="M9 21.5h14M9 19.5v4M23 19.5v4"/></svg><h3>Гибкость</h3></div><p>Разработка нестандартных решений под&nbsp;ТЗ</p></div>
+    <div class="it"><div class="hd"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M15.41 12.59L26.97 24.14a2 2 0 0 1-2.83 2.83L12.59 15.41A6 6 0 1 1 15.41 12.59z"/><path d="M13 10l-1.5 2.6h-3L7 10l1.5-2.6h3z"/></svg><h3>Сервис</h3></div><p>Гарантийное и&nbsp;постгарантийное обслуживание</p></div>
+    <div class="it"><div class="hd"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 22h16M19 22v-9h5l4 4v5h-1.5M3 22v-3"/><rect x="3" y="15.5" width="14" height="3.5"/><circle cx="8" cy="24.5" r="2.5"/><circle cx="23" cy="24.5" r="2.5"/><path d="M21.5 15.5v3H26"/></svg><h3>Логистика</h3></div><p>Доставка по&nbsp;РФ и&nbsp;СНГ</p></div>
   </div>
 </section>
 
