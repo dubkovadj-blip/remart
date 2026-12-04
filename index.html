@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru" data-c="lime">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <title>Ремарт - инжиниринг полного цикла</title>
@@ -875,6 +875,14 @@ html #projects .shead .ld{max-width:38ch}
 
 /* галерея и «Нам доверяют» на одном тёмном фоне: между ними один отступ секции, а не два (24.11) */
 html .cfg{padding-bottom:0}
+/* 04.12: все кнопки как меню — текст перекатывается вверх, снизу приходит такой же; цвет не меняется */
+html .btn::before{content:none}
+.btn .btx{position:relative;display:inline-block;overflow:hidden;line-height:1.3;vertical-align:top}
+.btn .btx>s{display:block;text-decoration:none;transition:transform .5s var(--ease)}
+.btn .btx>s+s{position:absolute;left:0;top:100%}
+@media (hover:hover){.btn:hover .btx>s{transform:translateY(-100%)}}
+.btn:focus-visible .btx>s{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.btn .btx>s{transition:none}}
 </style>
 </head>
 <body>
@@ -902,7 +910,7 @@ html .cfg{padding-bottom:0}
   <button class="mdd-t" id="mddT" type="button" aria-expanded="false">Направления <span aria-hidden="true">↓</span></button>
   <div class="mdd" id="mdd"><a href="engineering.html" style="--i:0">Промышленный инжиниринг</a><a href="#cranes" style="--i:1">Крановое оборудование</a><a href="refractory.html" style="--i:2">Огнеупорные материалы</a><a href="metalworking.html" style="--i:3">Металлообработка</a></div>
   <a href="projects.html">Проекты</a><a href="#about">О&nbsp;компании</a><a href="contacts.html">Контакты</a>
-  <a class="btn" href="tel:+73912147676">Позвонить</a>
+  <a class="btn" href="tel:+73912147676"><span class="btx"><s>Позвонить</s><s aria-hidden="true">Позвонить</s></span></a>
 </div>
 
 <!-- 01. ПЕРВЫЙ ЭКРАН: слайдер четырёх направлений, телефон и кнопка звонка в шапке -->
@@ -936,7 +944,7 @@ html .cfg{padding-bottom:0}
         <p data-href="#production">Полный комплекс услуг по&nbsp;высокоточной обработке металла на&nbsp;станках с&nbsp;ЧПУ: от&nbsp;единичных изделий до&nbsp;мелкой серии.</p>
       </div>
       <div class="act"><a class="more lnk" id="hMore" href="#about">Подробнее <span>→</span></a></div>
-      <div class="mcall"><a href="tel:+73912147676">+7 (391) 214-76-76</a><a class="btn w" href="tel:+73912147676">Позвонить</a></div>
+      <div class="mcall"><a href="tel:+73912147676">+7 (391) 214-76-76</a><a class="btn w" href="tel:+73912147676"><span class="btx"><s>Позвонить</s><s aria-hidden="true">Позвонить</s></span></a></div>
     </div>
   </div>
 
@@ -1009,7 +1017,7 @@ html .cfg{padding-bottom:0}
 <section class="sec w" id="projects">
   <div class="shead">
     <div><span class="lbl a">Проекты</span><h2 class="h2 rv">Задачи, которые мы решили</h2><p class="ld">Реальные задачи заказчиков: от&nbsp;аудита технологии до&nbsp;готовой детали.</p></div>
-    <a class="btn" href="#">Все проекты <span>→</span></a>
+    <a class="btn" href="#"><span class="btx"><s>Все проекты</s><s aria-hidden="true">Все проекты</s></span> <span>→</span></a>
   </div>
   <div class="pj">
     <a class="rv" href="project-bystrinskoe.html"><div class="im"><img src="img/projects/eng-bystrinskoe-2.jpg" alt="Деталь горного оборудования"></div><h3>Реверс-инжиниринг и&nbsp;подготовка КД для&nbsp;ГРК «Быстринское»</h3><span class="lbl">Промышленный инжиниринг</span><p>Более 70&nbsp;запасных частей горного оборудования: 3D-сканирование, анализ металла и&nbsp;полный комплект КД раньше срока.</p><span class="lnk">Подробнее <span>→</span></span></a>

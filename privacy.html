@@ -1228,6 +1228,14 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 .pvb .pa p a{color:var(--ink);border-bottom:1px solid var(--ink)}
 @media (max-width:600px){.pvb .pa p{font-size:16px}.pvh h1{font-size:clamp(24px,6.8vw,40px)}}
 
+/* 04.12: все кнопки как меню — текст перекатывается вверх, снизу приходит такой же; цвет не меняется */
+html .btn::before{content:none}
+.btn .btx{position:relative;display:inline-block;overflow:hidden;line-height:1.3;vertical-align:top}
+.btn .btx>s{display:block;text-decoration:none;transition:transform .5s var(--ease)}
+.btn .btx>s+s{position:absolute;left:0;top:100%}
+@media (hover:hover){.btn:hover .btx>s{transform:translateY(-100%)}}
+.btn:focus-visible .btx>s{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.btn .btx>s{transition:none}}
 </style>
 </head>
 <body>
@@ -1255,7 +1263,7 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
   <button class="mdd-t" id="mddT" type="button" aria-expanded="false">Направления <span aria-hidden="true">↓</span></button>
   <div class="mdd" id="mdd"><a href="engineering.html" style="--i:0">Промышленный инжиниринг</a><a href="index.html#cranes" style="--i:1">Крановое оборудование</a><a href="refractory.html" style="--i:2">Огнеупорные материалы</a><a href="metalworking.html" style="--i:3">Металлообработка</a></div>
   <a href="projects.html">Проекты</a><a href="index.html#about">О&nbsp;компании</a><a href="contacts.html">Контакты</a>
-  <a class="btn" href="tel:+73912147676">Позвонить</a>
+  <a class="btn" href="tel:+73912147676"><span class="btx"><s>Позвонить</s><s aria-hidden="true">Позвонить</s></span></a>
 </div>
 
 <!-- 01. ЗАГОЛОВОК -->

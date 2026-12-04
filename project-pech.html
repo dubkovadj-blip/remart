@@ -1171,31 +1171,36 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 @media (max-width:900px){.egp .tx,.egp .g .pr3{grid-column:1/-1}.egp .g .pr3{margin-top:36px}}
 @media (max-width:560px){.egp .pr3 li{grid-template-columns:1fr;row-gap:6px}}
 
-/* аудит: четыре шага, лаймовая линия прорисовывается при появлении */
-.ega .ast{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px);margin:clamp(40px,4vw,64px) 0 0;padding:28px 0 0}
-.ega .ast::before,.ega .ast::after{content:"";position:absolute;left:0;top:0;height:2px}
-.ega .ast::before{right:0;background:var(--line)}
-.ega .ast::after{width:0;background:var(--acc);transition:width 1.6s cubic-bezier(.6,0,.2,1)}
-.ega .ast.in::after{width:100%}
-.ega .ast li{position:relative}
-.ega .ast li::before{content:"";position:absolute;left:0;top:-33px;width:12px;height:12px;background:var(--bg);border:2px solid var(--ink)}
-.ega .ast b{font-size:13px;font-weight:500;color:var(--ink3)}
-.ega .ast h3{margin-top:12px;font-size:var(--fs-3);font-weight:500;letter-spacing:-.015em}
-.ega .ast p{margin-top:10px;font-size:var(--fs-b);line-height:1.5;color:var(--ink2);max-width:30ch}
-.ega .ab3{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px);margin-top:clamp(56px,6vw,96px)}
-.ega .ab-an{grid-column:1/7;background:#fff;padding:clamp(24px,2.2vw,36px)}
-.ega .ab-an ul{list-style:none;margin:20px 0 0;padding:0}
-.ega .ab-an li{position:relative;padding:14px 0 14px 32px;border-top:1px solid var(--line);font-size:var(--fs-b);line-height:1.45}
-.ega .ab-an li::before{content:"";position:absolute;left:0;top:17px;width:14px;height:14px;border:1.5px solid var(--ink)}
-.ega .ab-an li::after{content:"";position:absolute;left:4px;top:20px;width:5px;height:8px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;rotate:45deg}
-.ega .ab-res{grid-column:7/13;display:grid;grid-template-rows:auto 1fr;gap:clamp(12px,1.2vw,20px)}
-.ega .big{background:#121416;color:#fff;padding:clamp(24px,2.2vw,36px)}
-.ega .big b{display:block;font-size:clamp(88px,9vw,160px);font-weight:500;line-height:.85;letter-spacing:-.06em;color:var(--acc)}
-.ega .big span{display:block;margin-top:18px;max-width:34ch;font-size:var(--fs-b);line-height:1.45;color:rgba(255,255,255,.78)}
-.ega .nt{background:#fff;padding:clamp(24px,2.2vw,36px)}
-.ega .nt p{margin-top:14px;font-size:var(--fs-b);line-height:1.55;color:var(--ink2);max-width:46ch}
-@media (max-width:900px){.ega .ast{grid-template-columns:1fr 1fr;row-gap:36px}.ega .ast::before,.ega .ast::after{display:none}.ega .ast li::before{display:none}.ega .ab-an,.ega .ab-res{grid-column:1/-1}.ega .ab-res{margin-top:16px}}
-@media (max-width:560px){.ega .ast{grid-template-columns:1fr}}
+/* аудит: фото и четыре шага строками, ниже что анализируем, 60% и новый техпроцесс (переделано 03.12) */
+.ega .shead{margin-bottom:clamp(36px,3.8vw,64px)}
+.ega .aw{--g:clamp(16px,1.8vw,28px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.ega .aph{grid-column:1/7;aspect-ratio:4/3;overflow:hidden}
+.ega .aph img{width:100%;height:100%;object-fit:cover}
+.ega .ast{grid-column:7/13;list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(4,1fr);border-top:1px solid var(--line)}
+.ega .ast li{position:relative;display:grid;grid-template-columns:clamp(40px,4vw,68px) minmax(0,4fr) minmax(0,6fr);column-gap:clamp(12px,1.2vw,20px);align-items:center;border-bottom:1px solid var(--line);transition:padding .5s var(--out)}
+.ega .ast li::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--out)}
+.ega .ast b{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink3)}
+.ega .ast h3{font-size:clamp(22px,1.9vw,32px);font-weight:500;line-height:1.15;letter-spacing:-.025em}
+.ega .ast p{font-size:var(--fs-b);line-height:1.45;color:var(--ink2);max-width:34ch}
+@media (hover:hover){.ega .ast li:hover{padding-left:14px}.ega .ast li:hover::after{transform:none}}
+.ega .abt{--g:clamp(16px,1.8vw,28px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);margin-top:clamp(16px,1.8vw,28px)}
+.ega .ab-an{grid-column:1/9;display:flex;flex-direction:column;background:#fff}
+.ega .ab-an>h3,.ega .nt h3{font-size:clamp(22px,1.9vw,32px);font-weight:500;line-height:1.15;letter-spacing:-.025em}
+.ega .ab-an>h3{padding:clamp(22px,2vw,34px) clamp(20px,1.9vw,32px)}
+.ega .ab-an ul{flex:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;border-top:1px solid var(--line)}
+.ega .ab-an li{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,2.6vw,44px);min-height:clamp(170px,14vw,230px);padding:clamp(20px,1.9vw,32px);font-size:var(--fs-b);line-height:1.4;transition:background .4s var(--out)}
+.ega .ab-an li:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+.ega .ab-an li:nth-child(n+4){border-top:1px solid var(--line)}
+.ega .ab-an svg{width:clamp(38px,3vw,48px);height:auto;stroke-width:1.5;color:var(--ink)}
+@media (hover:hover){.ega .ab-an li:hover{background:var(--acc)}}
+.ega .ab-res{grid-column:9/13;display:grid;grid-template-rows:auto 1fr;gap:var(--g)}
+.ega .big{padding:clamp(22px,2vw,34px) clamp(20px,1.9vw,32px);background:var(--acc);color:#121416}
+.ega .big b{display:block;font-size:clamp(88px,9vw,164px);font-weight:500;line-height:.86;letter-spacing:-.06em}
+.ega .big span{display:block;margin-top:clamp(18px,1.8vw,28px);max-width:30ch;font-size:var(--fs-b);line-height:1.4}
+.ega .nt{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(22px,2vw,34px) clamp(20px,1.9vw,32px);background:#121416;color:#fff}
+.ega .nt p{font-size:var(--fs-b);line-height:1.5;color:rgba(255,255,255,.78);max-width:44ch}
+@media (max-width:1100px){.ega .aph,.ega .ast,.ega .ab-an,.ega .ab-res{grid-column:1/-1}.ega .ast{grid-template-rows:none;margin-top:var(--g);border-top:0}.ega .ast li{padding:20px 0}.ega .ab-res{grid-template:auto/1fr 1fr}}
+@media (max-width:620px){.ega .ast li{grid-template-columns:36px 1fr;row-gap:6px;align-items:baseline}.ega .ast p{grid-column:2}.ega .ab-an ul{grid-template-columns:1fr 1fr}.ega .ab-an li:nth-child(n){border-left:0;border-top:0;min-height:168px;padding:18px 16px}.ega .ab-an li:nth-child(even){border-left:1px solid var(--line)}.ega .ab-an li:nth-child(n+3){border-top:1px solid var(--line)}.ega .ab-res{grid-template:auto/1fr}}
 
 /* импортозамещение: случаи списком, ниже видео на весь экран */
 .egi .ecs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.8vw,28px)}
@@ -1232,6 +1237,14 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
 @media (max-width:1000px){.pa h1{grid-column:1/-1;position:static;font-size:clamp(26px,5.2vw,44px)}.pa .c{grid-column:1/-1;margin-top:clamp(28px,5vw,44px)}}
 @media (max-width:680px){.pa br.d{display:none}.pa .ph2{grid-template-columns:1fr}.pa h1{font-size:min(30px,7.7vw)}.pa h1.sm{font-size:min(26px,6.6vw)}}
 .rvl{overflow:hidden}
+/* 04.12: все кнопки как меню — текст перекатывается вверх, снизу приходит такой же; цвет не меняется */
+html .btn::before{content:none}
+.btn .btx{position:relative;display:inline-block;overflow:hidden;line-height:1.3;vertical-align:top}
+.btn .btx>s{display:block;text-decoration:none;transition:transform .5s var(--ease)}
+.btn .btx>s+s{position:absolute;left:0;top:100%}
+@media (hover:hover){.btn:hover .btx>s{transform:translateY(-100%)}}
+.btn:focus-visible .btx>s{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.btn .btx>s{transition:none}}
 </style>
 </head>
 <body>
@@ -1259,7 +1272,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
   <button class="mdd-t" id="mddT" type="button" aria-expanded="false">Направления <span aria-hidden="true">↓</span></button>
   <div class="mdd" id="mdd"><a href="engineering.html" style="--i:0">Промышленный инжиниринг</a><a href="index.html#cranes" style="--i:1">Крановое оборудование</a><a href="refractory.html" style="--i:2">Огнеупорные материалы</a><a href="metalworking.html" style="--i:3">Металлообработка</a></div>
   <a href="projects.html">Проекты</a><a href="index.html#about">О&nbsp;компании</a><a href="contacts.html">Контакты</a>
-  <a class="btn" href="tel:+73912147676">Позвонить</a>
+  <a class="btn" href="tel:+73912147676"><span class="btx"><s>Позвонить</s><s aria-hidden="true">Позвонить</s></span></a>
 </div>
 
 <section class="sec pa hold" id="top">
@@ -1405,9 +1418,6 @@ $$('video').forEach(v => vio.observe(v));
   els.forEach(el => el.querySelectorAll('img').forEach(i => i.addEventListener('load', check))); check();
 })();
 
-/* аудит: лаймовая линия шагов при появлении */
-(() => { const el = document.querySelector('.ega .ast'); if (!el) return;
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } }), { threshold: .4 }); io.observe(el); })();
 /* наложение блоков: только на больших экранах и без режима «меньше движения» */
 (() => {
   const hs = [...document.querySelectorAll('body>.hold')]; if (!hs.length) return;

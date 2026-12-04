@@ -1146,6 +1146,14 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
 /* 04.12: абзац «О направлении» — четыре ровные строки, на телефоне шесть */
 .mwd .ld4{max-width:none;white-space:nowrap}.mwd .ld4 br.m{display:none}
 @media (max-width:560px){.mwd .ld4 br.d{display:none}.mwd .ld4 br.m{display:inline}}
+/* 04.12: все кнопки как меню — текст перекатывается вверх, снизу приходит такой же; цвет не меняется */
+html .btn::before{content:none}
+.btn .btx{position:relative;display:inline-block;overflow:hidden;line-height:1.3;vertical-align:top}
+.btn .btx>s{display:block;text-decoration:none;transition:transform .5s var(--ease)}
+.btn .btx>s+s{position:absolute;left:0;top:100%}
+@media (hover:hover){.btn:hover .btx>s{transform:translateY(-100%)}}
+.btn:focus-visible .btx>s{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.btn .btx>s{transition:none}}
 </style>
 </head>
 <body>
@@ -1173,7 +1181,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
   <button class="mdd-t" id="mddT" type="button" aria-expanded="false">Направления <span aria-hidden="true">↓</span></button>
   <div class="mdd" id="mdd"><a href="engineering.html" style="--i:0">Промышленный инжиниринг</a><a href="index.html#cranes" style="--i:1">Крановое оборудование</a><a href="refractory.html" style="--i:2">Огнеупорные материалы</a><a href="metalworking.html" style="--i:3">Металлообработка</a></div>
   <a href="projects.html">Проекты</a><a href="index.html#about">О&nbsp;компании</a><a href="contacts.html">Контакты</a>
-  <a class="btn" href="tel:+73912147676">Позвонить</a>
+  <a class="btn" href="tel:+73912147676"><span class="btx"><s>Позвонить</s><s aria-hidden="true">Позвонить</s></span></a>
 </div>
 
 <!-- 01. ПЕРВЫЙ ЭКРАН: сгенерированное фото фрезы (Figma AI, 30.11) -->
@@ -1199,7 +1207,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
       <span class="lbl a">О&nbsp;направлении</span>
       <h2 class="h2 rv">Изготовление деталей и&nbsp;узлов</h2>
       <p class="ld ld4">Работаем по&nbsp;чертежам заказчика<br class="m"> или&nbsp;по&nbsp;собственной<br class="d"> разработке.<br class="m"> Изготавливаем штучные изделия<br class="d"><br class="m"> и&nbsp;мелкие серии, участвуем<br class="m"> в&nbsp;отдельных<br class="d"> этапах полного<br class="m"> цикла изготовления изделия.</p>
-      <a class="btn" href="#projects">К&nbsp;проектам <span>→</span></a>
+      <a class="btn" href="#projects"><span class="btx"><s>К&nbsp;проектам</s><s aria-hidden="true">К&nbsp;проектам</s></span> <span>→</span></a>
     </div>
     <figure class="dw">
       <div class="ph2 rvl"><img src="img/own/hero-korpusa.jpg" alt="Корпусные детали после фрезерования на&nbsp;станке с&nbsp;ЧПУ" loading="lazy"></div>
@@ -1240,7 +1248,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
     <span class="lbl">Что изготавливаем</span>
     <h2 class="h2">Изделия из&nbsp;наших проектов</h2>
     <p class="ld">Примеры из&nbsp;реализованных проектов: оснастка, пресс‑формы, корпуса и&nbsp;детали механизмов.</p>
-    <a class="btn w" href="#projects">К&nbsp;проектам <span>→</span></a>
+    <a class="btn w" href="#projects"><span class="btx"><s>К&nbsp;проектам</s><s aria-hidden="true">К&nbsp;проектам</s></span> <span>→</span></a>
   </div>
   <ol class="steps" id="prSteps">
     <i class="fill" aria-hidden="true"></i>
@@ -1275,7 +1283,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
     <a class="pcd rvl" style="--d:0.14s" href="project.html"><img src="img/projects/metal-korpus-reduktora.jpg" alt="" loading="lazy"><div class="pct"><h3>Корпус редуктора для&nbsp;лодочного мотора</h3><span class="pl">Подробнее</span></div></a>
     <a class="pcd rvl" style="--d:0.28s" href="project-zakhvat.html"><img src="img/projects/metal-zakhvat-diskov.jpg" alt="" loading="lazy"><div class="pct"><h3>Механический захват для&nbsp;литых алюминиевых дисков</h3><span class="pl">Подробнее</span></div></a>
   </div>
-  <div class="pmore"><a class="btn" href="projects.html">Все проекты <span>→</span></a></div>
+  <div class="pmore"><a class="btn" href="projects.html"><span class="btx"><s>Все проекты</s><s aria-hidden="true">Все проекты</s></span> <span>→</span></a></div>
 </section>
 
 <section class="ct dk" id="contact">

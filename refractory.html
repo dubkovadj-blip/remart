@@ -1137,6 +1137,14 @@ html #density.ind .lnk{color:#fff;white-space:nowrap;justify-self:start;align-se
 /* наложение блоков, как на главной: блок с классом hold останавливается, следующий наезжает сверху (03.12) */
 html.ovl body>section,html.ovl body>footer{position:relative;z-index:var(--z,2)}
 html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
+/* 04.12: все кнопки как меню — текст перекатывается вверх, снизу приходит такой же; цвет не меняется */
+html .btn::before{content:none}
+.btn .btx{position:relative;display:inline-block;overflow:hidden;line-height:1.3;vertical-align:top}
+.btn .btx>s{display:block;text-decoration:none;transition:transform .5s var(--ease)}
+.btn .btx>s+s{position:absolute;left:0;top:100%}
+@media (hover:hover){.btn:hover .btx>s{transform:translateY(-100%)}}
+.btn:focus-visible .btx>s{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.btn .btx>s{transition:none}}
 </style>
 </head>
 <body>
@@ -1164,7 +1172,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
   <button class="mdd-t" id="mddT" type="button" aria-expanded="false">Направления <span aria-hidden="true">↓</span></button>
   <div class="mdd" id="mdd"><a href="engineering.html" style="--i:0">Промышленный инжиниринг</a><a href="index.html#cranes" style="--i:1">Крановое оборудование</a><a href="refractory.html" style="--i:2">Огнеупорные материалы</a><a href="metalworking.html" style="--i:3">Металлообработка</a></div>
   <a href="projects.html">Проекты</a><a href="index.html#about">О&nbsp;компании</a><a href="contacts.html">Контакты</a>
-  <a class="btn" href="tel:+73912147676">Позвонить</a>
+  <a class="btn" href="tel:+73912147676"><span class="btx"><s>Позвонить</s><s aria-hidden="true">Позвонить</s></span></a>
 </div>
 
 <!-- 01. ПЕРВЫЙ ЭКРАН: слайдер четырёх направлений, телефон и кнопка звонка в шапке -->
@@ -1190,7 +1198,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
   <span class="lbl a">О&nbsp;направлении</span>
   <h2 class="h2 rv">Огнеупорные изделия для&nbsp;алюминиевой промышленности</h2>
   <p class="ld">Изготавливаем огнеупорные изделия, элементы футеровки для&nbsp;производства алюминиевых сплавов, и&nbsp;поставляем их на&nbsp;предприятия алюминиевой промышленности.</p>
-  <a class="btn" href="#products">В&nbsp;каталог <span>→</span></a>
+  <a class="btn" href="#products"><span class="btx"><s>В&nbsp;каталог</s><s aria-hidden="true">В&nbsp;каталог</s></span> <span>→</span></a>
 </section>
 
 <section class="ip" id="our-products">

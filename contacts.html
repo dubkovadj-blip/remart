@@ -1261,6 +1261,14 @@ html #outsourcing.mwo{position:relative;overflow:hidden;display:flex;flex-direct
 /* наложение блоков, как на главной: блок с классом hold останавливается, следующий наезжает сверху (03.12) */
 html.ovl body>section,html.ovl body>footer{position:relative;z-index:var(--z,2)}
 html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
+/* 04.12: все кнопки как меню — текст перекатывается вверх, снизу приходит такой же; цвет не меняется */
+html .btn::before{content:none}
+.btn .btx{position:relative;display:inline-block;overflow:hidden;line-height:1.3;vertical-align:top}
+.btn .btx>s{display:block;text-decoration:none;transition:transform .5s var(--ease)}
+.btn .btx>s+s{position:absolute;left:0;top:100%}
+@media (hover:hover){.btn:hover .btx>s{transform:translateY(-100%)}}
+.btn:focus-visible .btx>s{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.btn .btx>s{transition:none}}
 </style>
 </head>
 <body>
@@ -1288,7 +1296,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
   <button class="mdd-t" id="mddT" type="button" aria-expanded="false">Направления <span aria-hidden="true">↓</span></button>
   <div class="mdd" id="mdd"><a href="engineering.html" style="--i:0">Промышленный инжиниринг</a><a href="index.html#cranes" style="--i:1">Крановое оборудование</a><a href="refractory.html" style="--i:2">Огнеупорные материалы</a><a href="metalworking.html" style="--i:3">Металлообработка</a></div>
   <a href="projects.html">Проекты</a><a href="index.html#about">О&nbsp;компании</a><a href="contacts.html">Контакты</a>
-  <a class="btn" href="tel:+73912147676">Позвонить</a>
+  <a class="btn" href="tel:+73912147676"><span class="btx"><s>Позвонить</s><s aria-hidden="true">Позвонить</s></span></a>
 </div>
 
 <!-- 01. ЗАГОЛОВОК: светлый, короткий -->
@@ -1312,7 +1320,7 @@ html.ovl body>.hold{position:sticky!important;top:var(--st,0px)!important}
 <section class="sec dk creq" id="requisites">
   <div class="rw">
     <div><h2 class="h2">Реквизиты</h2><p class="ld">Юридические и&nbsp;банковские реквизиты ООО&nbsp;«РЕМАРТ»</p></div>
-    <button class="btn" type="button" id="rqOpen" aria-haspopup="dialog">Показать реквизиты <span>→</span></button>
+    <button class="btn" type="button" id="rqOpen" aria-haspopup="dialog"><span class="btx"><s>Показать реквизиты</s><s aria-hidden="true">Показать реквизиты</s></span> <span>→</span></button>
   </div>
 </section>
 <dialog class="rqd" id="rqd" aria-labelledby="rqT" data-lenis-prevent>
