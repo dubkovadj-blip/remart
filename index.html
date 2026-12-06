@@ -894,6 +894,17 @@ html .btn::before{content:none}
 @media (max-width:1420px){.hdr .mail{padding:0 16px;font-size:15px}}
 @media (max-width:1100px){.hdr .mail{padding:0 12px;font-size:14px}}
 @media (max-width:960px){.hdr .mail{display:none}}
+/* 07.12: первый экран на телефоне — больше воздуха (Даша): блок выше, абзац мельче, отступы шире; надпись больше не уходит под шапку */
+@media (max-width:680px){
+  html .hero{min-height:780px}
+  html .hero .hs{gap:18px}
+  html .hero .stage{row-gap:22px;margin-bottom:34px}
+  html .hero .ps p{font-size:15px;line-height:1.5}
+  html .hero .act{margin-top:18px}
+  html .hero .mcall{margin-top:30px}
+  html .hero .scale.plates{margin-bottom:28px}
+  html .hero .scale.plates .tab{padding:14px 12px 16px}
+}
 </style>
 </head>
 <body>
