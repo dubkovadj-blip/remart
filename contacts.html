@@ -1272,6 +1272,14 @@ html .btn::before{content:none}
 /* заголовки блоков загораются по мере прокрутки */
 .fw{white-space:nowrap}.pc .hd h2 span.fw{display:inline;color:inherit}.fl{font-style:normal;transition:opacity .25s linear}
 .hdr .tel svg.ico{stroke-width:2.4}.ct .info svg.ico{stroke-width:1.5}
+/* 06.12: почта в шапке рядом с телефоном (просьба Армена) */
+.hdr .mail{display:flex;align-items:center;flex:none;height:calc(var(--ih) - 8px);margin-left:10px;padding:0 20px;border-radius:0;font-size:var(--fs-b,16px);white-space:nowrap;background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:background .3s,box-shadow .3s}
+.hdr.glass .mail{background:rgba(30,32,34,.5)}
+.hdr.solid .mail{background:rgba(244,244,242,.9);box-shadow:0 0 0 1px rgba(17,17,17,.06)}
+@media (hover:hover){.hdr .mail:hover .t>s{transform:translateY(-100%)}}
+@media (max-width:1420px){.hdr .mail{padding:0 16px;font-size:15px}}
+@media (max-width:1100px){.hdr .mail{padding:0 12px;font-size:14px}}
+@media (max-width:960px){.hdr .mail{display:none}}
 </style>
 </head>
 <body>
@@ -1292,6 +1300,7 @@ html .btn::before{content:none}
     <a href="about.html"><span class="t"><s>О&nbsp;компании</s><s aria-hidden="true">О&nbsp;компании</s></span></a>
     <a href="contacts.html"><span class="t"><s>Контакты</s><s aria-hidden="true">Контакты</s></span></a>
   </nav>
+  <a class="mail" href="mailto:aas@24remart.ru"><span class="t"><s>aas@24remart.ru</s><s aria-hidden="true">aas@24remart.ru</s></span></a>
   <a class="tel" href="tel:+73912147676"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9 4h4l2 6-3 2.5c1.5 3.5 4 6 7.5 7.5L22 17l6 2v4c0 2.8-2.2 5-5 5C13 27 5 19 4 9c0-2.8 2.2-5 5-5z"/></svg><span class="t"><s>+7 (391) 214-76-76</s><s aria-hidden="true">+7 (391) 214-76-76</s></span></a>
   <button class="burger" id="burger" aria-label="Меню"><s></s><s></s><s></s></button>
 </header>
@@ -1299,6 +1308,7 @@ html .btn::before{content:none}
   <button class="mdd-t" id="mddT" type="button" aria-expanded="false">Направления <span aria-hidden="true">↓</span></button>
   <div class="mdd" id="mdd"><a href="engineering.html" style="--i:0">Промышленный инжиниринг</a><a href="cranes.html" style="--i:1">Крановое оборудование</a><a href="refractory.html" style="--i:2">Огнеупорные материалы</a><a href="metalworking.html" style="--i:3">Металлообработка</a></div>
   <a href="projects.html">Проекты</a><a href="about.html">О&nbsp;компании</a><a href="contacts.html">Контакты</a>
+  <a href="mailto:aas@24remart.ru">aas@24remart.ru</a>
   <a class="btn" href="tel:+73912147676"><span class="btx"><s>Позвонить</s><s aria-hidden="true">Позвонить</s></span></a>
 </div>
 
