@@ -909,6 +909,10 @@ html .btn::before{content:none}
 @media (max-width:420px){html .h2,html .pc .hd h2,html .ab .stm{font-size:min(32px,7.6vw)}}
 /* 07.12: «О компании» — серая строка заголовка («оборудование особого назначения») на десктопе не переносится, заголовок в три строки (Даша) */
 @media (min-width:1001px){html #about h2>span{white-space:nowrap}}
+/* 07.12: самые узкие телефоны (320–359px): первый экран выше, чтобы надпись над заголовком не уходила под шапку */
+@media (max-width:359px){html .hero{min-height:860px}}
+/* 07.12: самые узкие телефоны (320–359px): карточки «Производства» не шире экрана (длинное слово в заголовке раздвигало колонку), заголовок карточки чуть меньше */
+@media (max-width:359px){html .pc .cards{grid-template-columns:minmax(0,1fr)}html .pc .cd .t{gap:12px}html .pc .cd h3{font-size:17px}}
 </style>
 </head>
 <body>
